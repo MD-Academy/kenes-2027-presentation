@@ -1331,3 +1331,129 @@ a {
   padding-left: 104px;
   padding-right: 104px;
 }
+
+/* Europe and partner-university slides */
+.slide.active > .europe-lede,
+.slide.active > .europe-grid,
+.slide.active > .partner-grid,
+.slide.active > .europe-formats,
+.slide.active > .partner-note {
+  animation: rise-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 160ms;
+}
+
+.europe-lede {
+  margin: 14px 0 0;
+  max-width: 1580px;
+  color: #f8fafc;
+  font-size: 26px;
+  line-height: 1.38;
+}
+
+.europe-grid {
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 20px;
+  height: 560px;
+}
+
+.europe-card {
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  min-height: 0;
+  border-radius: 22px;
+}
+
+.europe-num {
+  font-size: 20px;
+  letter-spacing: 0.16em;
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+.europe-card h3 {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.12;
+  color: var(--gold-soft);
+}
+
+.europe-card p {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.38;
+  color: #f8fafc;
+}
+
+.europe-formats {
+  margin-top: 18px;
+  display: flex;
+  gap: 14px;
+}
+
+.europe-format {
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 22px;
+  color: var(--gold-soft);
+}
+
+.partner-grid {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr 0.9fr 1.15fr 1.25fr;
+  gap: 16px;
+  height: 560px;
+  align-items: stretch;
+}
+
+.partner-country {
+  padding: 26px 22px 22px;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.partner-country-name {
+  margin: 0 0 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 28px;
+  line-height: 1.15;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.partner-country ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.partner-country li {
+  padding: 16px 16px;
+  border-radius: 16px;
+  background: rgba(7, 20, 38, 0.55);
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  font-size: 24px;
+  line-height: 1.28;
+  color: #fff;
+}
+
+.partner-note {
+  margin: 18px 0 0;
+  padding: 16px 24px;
+  border-radius: 18px;
+  font-size: 22px;
+  line-height: 1.35;
+  color: #f8fafc;
+}

@@ -11,7 +11,7 @@ import {
   type Photo,
 } from './content'
 
-const SLIDE_COUNT = 9
+const SLIDE_COUNT = 11
 const STAGE_W = 1920
 const STAGE_H = 1080
 
@@ -447,6 +447,65 @@ export default function App() {
         </section>
 
         <section className={slideClass(2)}>
+          <p className="kicker">{t.europe.kicker}</p>
+          <h2 className="serif">
+            <RichText text={t.europe.title} />
+          </h2>
+          <p className="europe-lede">
+            <RichText text={t.europe.lede} />
+          </p>
+          <div className="europe-grid">
+            {t.europe.items.map((item, i) => (
+              <article className="europe-card glass" key={item.title}>
+                <div className="europe-num">{String(i + 1).padStart(2, '0')}</div>
+                <h3 className="serif">
+                  <RichText text={item.title} />
+                </h3>
+                <p>
+                  <RichText text={item.text} />
+                </p>
+              </article>
+            ))}
+          </div>
+          {t.europe.formats.length ? (
+            <div className="europe-formats">
+              {t.europe.formats.map((item) => (
+                <span className="europe-format glass" key={item}>
+                  <RichText text={item} />
+                </span>
+              ))}
+            </div>
+          ) : null}
+        </section>
+
+        <section className={slideClass(3)}>
+          <p className="kicker">{t.partners.kicker}</p>
+          <h2 className="serif">
+            <RichText text={t.partners.title} />
+          </h2>
+          <p className="europe-lede">
+            <RichText text={t.partners.lede} />
+          </p>
+          <div className="partner-grid">
+            {t.partners.groups.map((group) => (
+              <article className="partner-country glass" key={group.country}>
+                <h3 className="partner-country-name">{group.country}</h3>
+                <ul>
+                  {group.universities.map((name) => (
+                    <li key={name}>
+                      <RichText text={name} />
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+          <p className="partner-note glass">
+            <RichText text={t.partners.note} />
+          </p>
+        </section>
+
+        <section className={slideClass(4)}>
           <p className="kicker">{t.vision.kicker}</p>
           <h2 className="serif">{t.vision.title}</h2>
           <div className="vision-grid" style={{ marginTop: 18 }}>
@@ -489,7 +548,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className={slideClass(3)}>
+        <section className={slideClass(5)}>
           <p className="kicker">{t.timeline.kicker}</p>
           <h2 className="serif">
             <RichText text={t.timeline.title} />
@@ -516,7 +575,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className={slideClass(4)}>
+        <section className={slideClass(6)}>
           <p className="kicker">
             <RichText text={t.event.kicker} />
           </p>
@@ -582,7 +641,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className={slideClass(5)}>
+        <section className={slideClass(7)}>
           <p className="kicker">{t.benefits.kicker}</p>
           <h2 className="serif">{t.benefits.title}</h2>
           <div className="benefits" style={{ marginTop: 18 }}>
@@ -617,7 +676,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className={slideClass(6)}>
+        <section className={slideClass(8)}>
           <p className="kicker">{t.campus.kicker}</p>
           <h2 className="serif">{t.campus.title}</h2>
           <p className="slide-hint">{t.campus.hint}</p>
@@ -643,7 +702,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className={slideClass(7)}>
+        <section className={slideClass(9)}>
           <p className="kicker">
             <RichText text={t.growth.kicker} />
           </p>
@@ -664,7 +723,7 @@ export default function App() {
                   <RichText text={t.growth.y1} />
                 </div>
                 <div className="value serif">
-                  <AnimatedNumber value={60} active={index === 7} />
+                  <AnimatedNumber value={60} active={index === 9} />
                 </div>
                 <div className="sub">
                   <RichText text={`${t.growth.y1Students} · ${t.growth.y1Surplus}`} />
@@ -675,7 +734,7 @@ export default function App() {
                   <RichText text={t.growth.y2} />
                 </div>
                 <div className="value serif">
-                  <AnimatedNumber value={131} active={index === 7} />
+                  <AnimatedNumber value={131} active={index === 9} />
                 </div>
                 <div className="sub">
                   <RichText text={`${t.growth.y2Students} · ${t.growth.y2Surplus}`} />
@@ -686,7 +745,7 @@ export default function App() {
                   <RichText text={t.growth.y15} />
                 </div>
                 <div className="value serif">
-                  <AnimatedNumber value={1626} active={index === 7} />
+                  <AnimatedNumber value={1626} active={index === 9} />
                 </div>
                 <div className="sub">
                   <RichText text={`${t.growth.y15Students} · ${t.growth.y15Surplus}`} />
@@ -703,7 +762,7 @@ export default function App() {
                   <strong className="ltr">{bar.value.toLocaleString('en-US')}</strong>
                   <div
                     className={`bar ${bar.gold ? 'goldbar' : ''}`}
-                    style={{ height: index === 7 ? `${Math.max(12, (bar.value / 1626) * 280)}px` : 8 }}
+                    style={{ height: index === 9 ? `${Math.max(12, (bar.value / 1626) * 280)}px` : 8 }}
                   />
                   <span className="muted">
                     {t.growth.chart} · <span className="ltr">{bar.label}</span>
@@ -727,7 +786,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className={`${slideClass(8)} closing`}>
+        <section className={`${slideClass(10)} closing`}>
           <div className="closing-media">
             <img className="kenburns" src={photos.audience} alt="" />
             <div className="closing-shade" />

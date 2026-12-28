@@ -138,6 +138,8 @@ export const debrecenGallery: Photo[] = [
 export const overviewThumbs = [
   '/images/campus-pyramid-render.jpg',
   '/images/eilat-event-41-dr-moshe-cohen-at-podium.jpg',
+  '/images/kirya-lecture-classroom.jpg',
+  '/images/debrecen-visit-2026-11-20-lecture-room.jpg',
   '/images/eilat-marina.jpg',
   '/images/eilat-event-08-stage-wide-with-flags.jpg',
   '/images/signing-ceremony-01-seven-men-at-signing-table.jpg',
@@ -223,6 +225,8 @@ export const copy = {
     slides: [
       'Cover',
       '20 Years',
+      'Medicine in Europe',
+      'Partner Universities',
       'The Vision',
       'Timeline',
       'Cornerstone',
@@ -255,11 +259,71 @@ export const copy = {
       ],
       caption: 'Dr. Moshe Cohen at the Eilat podium, 9 September 2026',
     },
+    europe: {
+      kicker: 'Medical Doctor Academy',
+      title: 'Studying Medicine in Europe',
+      lede: 'Medical Doctor International Academy was founded in 2006 by Dr. Moshe Cohen, a physician and educator, to prepare students for entrance exams to European medical schools and facilitate their admissions to prestigious universities.',
+      items: [
+        {
+          title: 'Premedical Courses',
+          text: 'Prepare for Medical Admission Exams with a 16 week course, as well as get guidance with applications and join exams organized by us.',
+        },
+        {
+          title: 'Admission Exam Preparation',
+          text: 'We provide comprehensive preparation for admission exams to top medical universities, ensuring students are well-equipped for success.',
+        },
+        {
+          title: 'Official Representative',
+          text: 'As an official representative of top European medical schools, we provide direct pathways to admissions, making the journey to becoming a doctor more accessible and achievable.',
+        },
+        {
+          title: 'Medical English Courses',
+          text: 'Improve your English Language Skills towards your medical degree and exams.',
+        },
+      ],
+      formats: ['Morning and Evening Classes', 'Online (Learn From Anywhere)'],
+    },
+    partners: {
+      kicker: 'Partner Universities',
+      title: 'Partner Universities Across Europe',
+      lede: 'We are proud to partner with these institutions.',
+      note: 'We are proud to collaborate with prestigious medical universities, but our courses prepare students for admission to any medical school of their choice, regardless of an official partnership.',
+      groups: [
+        {
+          country: 'Czech Republic',
+          universities: [
+            'Charles University, First Faculty of Medicine',
+            'Charles University, Second Faculty of Medicine',
+            'Palacky University',
+          ],
+        },
+        {
+          country: 'Croatia',
+          universities: ['Zagreb University'],
+        },
+        {
+          country: 'Hungary',
+          universities: ['Debrecen University'],
+        },
+        {
+          country: 'Lithuania',
+          universities: ['Lithuanian University of Health Sciences'],
+        },
+        {
+          country: 'Italy',
+          universities: [
+            'Humanitas University',
+            'Unicamillus University, Rome',
+            'Università Cattolica del Sacro Cuore',
+          ],
+        },
+      ],
+    },
     vision: {
       kicker: 'The Vision',
       title: 'Bringing European Medical Education Home to Eilat',
       third: 'The Third Way',
-      launch: 'Expected launch: October 2027 — welcoming the first year of Medical Studies in Eilat.',
+      launch: 'Expected launch: September 2027 — welcoming the first year of Medical Studies in Eilat.',
       steps: [
         'Begin medical studies in Israel, in Eilat.',
         'Earn a full European MD degree from the University of Debrecen.',
@@ -276,7 +340,7 @@ export const copy = {
       title: 'Timeline 2025–2027',
       now: 'Final regulatory step now',
       nowText:
-        'Malag conditional approval is secured. Right now only the Hungarian Council of Higher Education (MAB / HAC) & Educational Authority approval is awaited, ahead of the October 2027 opening.',
+        'Malag conditional approval is secured. Right now only the Hungarian Council of Higher Education (MAB / HAC) & Educational Authority approval is awaited, ahead of the September 2027 opening.',
       items: [
         { date: '9 Sep 2025', text: 'Council for Higher Education (Malag) principle approval.' },
         {
@@ -337,10 +401,10 @@ export const copy = {
       lobby: 'Lobby wall 8.10 m × 2.10 m',
     },
     growth: {
-      kicker: 'Business Plan · October 2027 Start',
+      kicker: 'Business Plan · September 2027 Start',
       title: 'Growth Projections',
       intake: 'First Intake',
-      intakeValue: 'October 2027',
+      intakeValue: 'September 2027',
       intakeSub: '1st Year of Medical Studies in Eilat',
       y1: 'Year 1 · 2027/28',
       y1Students: '60 students',
@@ -359,9 +423,9 @@ export const copy = {
       jobsSub: 'plus dozens of indirect jobs',
     },
     closing: {
-      kicker: 'October 2027',
+      kicker: 'September 2027',
       title: 'A New Chapter for Israeli Medicine',
-      lede: 'October 2027 — welcoming the first year of Medical Studies in Eilat.',
+      lede: 'September 2027 — welcoming the first year of Medical Studies in Eilat.',
       meta: ['Medical Doctor Academy', 'University of Debrecen', 'Eilat Campus'],
       debrecen: 'University of Debrecen',
     },
@@ -375,6 +439,8 @@ export const copy = {
     slides: [
       'פתיחה',
       '20 שנה',
+      'רפואה באירופה',
+      'אוניברסיטאות שותפות',
       'החזון',
       'ציר זמן',
       'אבן הפינה',
@@ -407,11 +473,71 @@ export const copy = {
       ],
       caption: 'ד״ר משה כהן בדוכן באילת, 9 בספטמבר 2026',
     },
+    europe: {
+      kicker: 'Medical Doctor Academy',
+      title: 'לימודי רפואה באירופה',
+      lede: 'מדיקל דוקטור מלווים את הדרך ללימודי רפואה באירופה: מבחירת המסלול והאוניברסיטה, דרך הכנה למבחני קבלה וראיונות הכניסה, ועד לקבלת התואר.',
+      items: [
+        {
+          title: 'לימודי PREMED',
+          text: 'הצטרפו למכינה מרוכזת של 16 שבועות, קבלו ליווי אישי צעד-אחר-צעד מצוות המכינה וסגל ההוראה, ותיבחנו במבחנים שנארגן במיוחד עבורכם.',
+        },
+        {
+          title: 'הכנה למבחני קבלה',
+          text: 'אנו מספקים הכנה מקיפה למבחני קבלה לאוניברסיטאות הרפואיות המובילות, ומבטיחים שהסטודנטים יהיו מצוידים היטב להצלחה.',
+        },
+        {
+          title: 'ליווי לאורך הדרך',
+          text: 'לאורך השנים ליוותה מדיקל דוקטור אלפי מועמדים בתהליך ההכנה ללימודי רפואה, החל מבחירת המסלול המתאים והאוניברסיטה המתאימה, דרך הכנה למבחני קבלה וראיונות הכניסה, ועד לקבלת התואר.',
+        },
+        {
+          title: 'אנגלית רפואית',
+          text: 'הצטרפו לקורס האנגלית הרפואית שלנו, המכין אתכם למבחני הקבלה, לראיונות הפרונטליים וללימודי הרפואה עצמם.',
+        },
+      ],
+      formats: [],
+    },
+    partners: {
+      kicker: 'אוניברסיטאות שותפות',
+      title: 'אוניברסיטאות שותפות ברחבי אירופה',
+      lede: 'אנו גאים לשתף פעולה עם המוסדות האקדמיים הבאים',
+      note: 'אנו גאים לשתף פעולה עם אוניברסיטאות רפואיות יוקרתיות, אך הקורסים שלנו מכינים את הסטודנטים להתקבל לכל בית ספר לרפואה לבחירתם, ללא תלות בשותפות רשמית.',
+      groups: [
+        {
+          country: 'צ׳כיה',
+          universities: [
+            'אוניברסיטת צ’ארלס, הפקולטה הראשונה לרפואה',
+            'אוניברסיטת צ’ארלס, הפקולטה השנייה לרפואה',
+            'אוניברסיטת פאלצקי',
+          ],
+        },
+        {
+          country: 'קרואטיה',
+          universities: ['אוניברסיטת זאגרב'],
+        },
+        {
+          country: 'הונגריה',
+          universities: ['אוניברסיטת דברצן'],
+        },
+        {
+          country: 'ליטא',
+          universities: ['האוניברסיטה הליטאית למדעי הבריאות (קאונס)'],
+        },
+        {
+          country: 'איטליה',
+          universities: [
+            'אוניברסיטת הומניטאס',
+            'אוניברסיטת Unicamillus, רומא',
+            'האוניברסיטה הקתולית של הלב הקדוש',
+          ],
+        },
+      ],
+    },
     vision: {
       kicker: 'החזון',
       title: 'להביא את החינוך הרפואי האירופי הביתה לאילת',
       third: 'הדרך השלישית',
-      launch: 'פתיחה צפויה: אוקטובר 2027 — קבלת השנה הראשונה ללימודי רפואה באילת.',
+      launch: 'פתיחה צפויה: ספטמבר 2027 — קבלת השנה הראשונה ללימודי רפואה באילת.',
       steps: [
         'להתחיל את לימודי הרפואה בישראל, באילת.',
         'לקבל תואר MD אירופי מלא מאוניברסיטת דברצן.',
@@ -428,7 +554,7 @@ export const copy = {
       title: 'ציר זמן 2025–2027',
       now: 'הצעד הרגולטורי האחרון כעת',
       nowText:
-        'האישור המותנה של המל״ג הושג. כעת ממתינים רק לאישור המועצה ההונגרית להשכלה גבוהה (MAB / HAC) ורשות החינוך, לקראת הפתיחה באוקטובר 2027.',
+        'האישור המותנה של המל״ג הושג. כעת ממתינים רק לאישור המועצה ההונגרית להשכלה גבוהה (MAB / HAC) ורשות החינוך, לקראת הפתיחה בספטמבר 2027.',
       items: [
         { date: '9 בספטמבר 2025', text: 'אישור עקרוני של המועצה להשכלה גבוהה (מל״ג).' },
         {
@@ -489,10 +615,10 @@ export const copy = {
       lobby: 'קיר הלובי 8.10 מ׳ × 2.10 מ׳',
     },
     growth: {
-      kicker: 'תוכנית עסקית · פתיחה באוקטובר 2027',
+      kicker: 'תוכנית עסקית · פתיחה בספטמבר 2027',
       title: 'תחזיות צמיחה',
       intake: 'מחזור ראשון',
-      intakeValue: 'אוקטובר 2027',
+      intakeValue: 'ספטמבר 2027',
       intakeSub: 'השנה הראשונה ללימודי רפואה באילת',
       y1: 'שנה 1 · 2027/28',
       y1Students: '60 סטודנטים',
@@ -511,9 +637,9 @@ export const copy = {
       jobsSub: 'ועשרות משרות עקיפות',
     },
     closing: {
-      kicker: 'אוקטובר 2027',
+      kicker: 'ספטמבר 2027',
       title: 'פרק חדש ברפואה הישראלית',
-      lede: 'אוקטובר 2027 — קבלת השנה הראשונה ללימודי רפואה באילת.',
+      lede: 'ספטמבר 2027 — קבלת השנה הראשונה ללימודי רפואה באילת.',
       meta: ['Medical Doctor Academy', 'אוניברסיטת דברצן', 'קמפוס אילת'],
       debrecen: 'אוניברסיטת דברצן',
     },
