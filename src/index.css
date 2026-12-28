@@ -1241,3 +1241,93 @@ a {
     transition: none !important;
   }
 }
+
+/* On-screen slide navigation arrows (bottom corners, inside the bottom bar band) */
+.slide-arrow {
+  position: absolute;
+  bottom: 14px;
+  z-index: 24;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 999px;
+  border: 1.5px solid rgba(212, 175, 55, 0.65);
+  background: rgba(7, 20, 38, 0.82);
+  color: #f8fafc;
+  cursor: pointer;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 160ms ease,
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    opacity 160ms ease;
+}
+
+.slide-arrow svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.slide-arrow.prev {
+  left: 22px;
+}
+
+.slide-arrow.next {
+  right: 22px;
+}
+
+.slide-arrow:hover:not(:disabled) {
+  background: rgba(34, 211, 238, 0.22);
+  border-color: rgba(34, 211, 238, 0.9);
+  color: #67e8f9;
+  transform: scale(1.07);
+}
+
+.slide-arrow:active:not(:disabled) {
+  transform: scale(0.95);
+  background: rgba(212, 175, 55, 0.3);
+  border-color: rgba(212, 175, 55, 0.95);
+  color: #fde68a;
+}
+
+.slide-arrow:focus-visible {
+  outline: 3px solid rgba(34, 211, 238, 0.85);
+  outline-offset: 3px;
+}
+
+.slide-arrow:disabled {
+  opacity: 0.32;
+  cursor: default;
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: none;
+}
+
+/* RTL: mirror positions and chevrons so "previous" sits on the right and points right */
+.stage[dir="rtl"] .slide-arrow.prev {
+  left: auto;
+  right: 22px;
+}
+
+.stage[dir="rtl"] .slide-arrow.next {
+  right: auto;
+  left: 22px;
+}
+
+.stage[dir="rtl"] .slide-arrow svg {
+  transform: scaleX(-1);
+}
+
+/* Keep the bottom-bar hint, progress and counter clear of the corner arrows */
+.bottombar {
+  padding-left: 104px;
+  padding-right: 104px;
+}

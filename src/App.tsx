@@ -330,8 +330,43 @@ export default function App() {
           </div>
         </header>
 
-        <button type="button" className="click-zone prev" aria-label="Previous slide" onClick={prev} />
-        <button type="button" className="click-zone next" aria-label="Next slide" onClick={next} />
+        <button type="button" className="click-zone prev" aria-label={rtl ? 'השקף הקודם' : 'Previous slide'} onClick={prev} />
+        <button type="button" className="click-zone next" aria-label={rtl ? 'השקף הבא' : 'Next slide'} onClick={next} />
+
+        {!overview && !lightbox ? (
+          <>
+            <button
+              type="button"
+              className="slide-arrow prev"
+              aria-label={rtl ? 'השקף הקודם' : 'Previous slide'}
+              title={rtl ? 'השקף הקודם' : 'Previous slide'}
+              disabled={index === 0}
+              onClick={(event) => {
+                event.stopPropagation()
+                prev()
+              }}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M15 5 8 12l7 7" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              className="slide-arrow next"
+              aria-label={rtl ? 'השקף הבא' : 'Next slide'}
+              title={rtl ? 'השקף הבא' : 'Next slide'}
+              disabled={index === SLIDE_COUNT - 1}
+              onClick={(event) => {
+                event.stopPropagation()
+                next()
+              }}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m9 5 7 7-7 7" />
+              </svg>
+            </button>
+          </>
+        ) : null}
 
         <section className={`${slideClass(0)} cover`}>
           <div className="cover-media">
