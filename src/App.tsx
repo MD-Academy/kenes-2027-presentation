@@ -529,22 +529,9 @@ export default function App() {
                 <span className="cyan live-sub">{t.vision.liveSub}</span>
               </div>
             </div>
-            <div className="photo-trio">
-              <div className="wide">
-                <img className="photo" src={photos.marina} alt={t.vision.marina} />
-                <span className="caption-bar">{t.vision.marina}</span>
-              </div>
-              <div className="photo-pair">
-                <div>
-                  <img className="photo" src={photos.dorm} alt={t.vision.dorm} />
-                  <span className="caption-bar">{t.vision.dorm}</span>
-                </div>
-                <div>
-                  <img className="photo" src={photos.kirya} alt={t.vision.kirya} />
-                  <span className="caption-bar">{t.vision.kirya}</span>
-                </div>
-              </div>
-            </div>
+            <figure className="vision-hero">
+              <img src={photos.faculty} alt={t.vision.faculty} />
+            </figure>
           </div>
         </section>
 

@@ -16,7 +16,7 @@ export const photos = {
   stage: '/images/eilat-event-08-stage-wide-with-flags.jpg',
   moshe: '/images/eilat-event-41-dr-moshe-cohen-at-podium.jpg',
   marina: '/images/eilat-marina.jpg',
-  dorm: '/images/eilat-student-dorm-room.jpg',
+  faculty: '/images/campus-projected-faculty-eilat.jpg',
   kirya: '/images/kirya-lecture-classroom.jpg',
   audience: '/images/eilat-event-17-audience-wide.jpg',
   declaration: '/images/signed-declaration-of-understanding.jpg',
@@ -332,7 +332,7 @@ export const copy = {
       live: 'Study · Work · Live',
       liveSub: 'in English in Eilat',
       marina: 'Eilat marina',
-      dorm: 'Student residence in Eilat',
+      faculty: 'Projected Faculty of Medicine in Eilat',
       kirya: 'Lecture classroom at HaKirya HaAcademit',
     },
     timeline: {
@@ -546,7 +546,7 @@ export const copy = {
       live: 'ללמוד · לעבוד · לחיות',
       liveSub: 'באנגלית באילת',
       marina: 'המרינה באילת',
-      dorm: 'מגורי סטודנטים באילת',
+      faculty: 'הפקולטה לרפואה המתוכננת באילת',
       kirya: 'כיתת הרצאות בקריה האקדמית',
     },
     timeline: {
