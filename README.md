@@ -1,8 +1,8 @@
 # Kenes 2027 Presentation
 
-Interactive keynote for Dr. Moshe Cohen’s Annual Kenes 2027 (Friday, 8 January 2027, Herods Tel Aviv by the Beach).
+Interactive bilingual keynote for Dr. Moshe Cohen’s 20th Conference.
 
-Presents Medical Doctor Academy’s 20 years and the University of Debrecen Faculty of Medicine, Eilat Campus project.
+Presents Medical Doctor Academy’s 20 years, European partner universities, and the Eilat medical faculty vision.
 
 ## Present
 
@@ -16,4 +16,4 @@ npm run dev
 - `F` toggles fullscreen
 - `EN` / `עברית` switches language (Hebrew is RTL)
 
-All photographs and logos are the verified event, campus, and official brand assets supplied for this presentation.
+Photographs and logos are the verified event, student, campus, and official brand assets supplied for this presentation. The projected Eilat faculty image is the approved campus render.
