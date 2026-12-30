@@ -1,14 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f3f7fb;
-  --card: #ffffff;
-  --ink: #0b1f3a;
-  --ink-soft: #1e3a5f;
-  --teal: #0c6d8a;
-  --gold: #8f620e;
-  --line: rgba(11, 31, 58, 0.12);
-  --shadow: 0 16px 36px rgba(11, 31, 58, 0.08);
+  --paper: #f6f1e8;
+  --paper-deep: #efe6d6;
+  --card: #fffdf9;
+  --ink: #14243d;
+  --ink-soft: #2a4468;
+  --teal: #0b6a84;
+  --teal-deep: #08485c;
+  --gold: #9a6a16;
+  --gold-soft: #c9a15a;
+  --line: rgba(20, 36, 61, 0.12);
+  --shadow: 0 18px 40px rgba(20, 36, 61, 0.1);
+  --serif: "Cormorant Garamond", "Frank Ruhl Libre", serif;
+  --sans: Outfit, Heebo, sans-serif;
+  --script: "Great Vibes", "Bellefair", cursive;
 }
 
 * {
@@ -21,13 +27,13 @@ body,
   margin: 0;
   width: 100%;
   height: 100%;
-  background: #e7eef6;
+  background: #e8dfd0;
   color: var(--ink);
   overflow: hidden;
 }
 
 body {
-  font-family: Outfit, Heebo, sans-serif;
+  font-family: var(--sans);
 }
 
 button,
@@ -42,7 +48,7 @@ a {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: #e7eef6;
+  background: #e8dfd0;
 }
 
 .stage-fit {
@@ -58,13 +64,34 @@ a {
   height: 1080px;
   overflow: hidden;
   background:
-    radial-gradient(circle at 12% 8%, rgba(12, 109, 138, 0.08), transparent 28%),
-    radial-gradient(circle at 88% 92%, rgba(143, 98, 14, 0.08), transparent 26%),
-    var(--paper);
+    radial-gradient(circle at 8% 0%, rgba(201, 161, 90, 0.22), transparent 34%),
+    radial-gradient(circle at 96% 100%, rgba(11, 106, 132, 0.16), transparent 36%),
+    linear-gradient(180deg, #fbf7f0 0%, #f3eadc 52%, #efe4d2 100%);
   color: var(--ink);
   font-size: 36px;
   transform-origin: top left;
-  box-shadow: 0 24px 60px rgba(11, 31, 58, 0.12);
+  box-shadow: 0 24px 60px rgba(20, 36, 61, 0.14);
+}
+
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(154, 106, 22, 0.22);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(20, 36, 61, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 36, 61, 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .stage[dir="rtl"] {
@@ -119,17 +146,17 @@ a {
 
 .logo-lockup img {
   display: block;
-  height: 148px;
+  height: 132px;
   width: auto;
   object-fit: contain;
 }
 
 .logo-lockup-eilat img {
-  height: 156px;
+  height: 140px;
 }
 
 .logo-lockup-debrecen img {
-  height: 128px;
+  height: 116px;
 }
 
 .nav-actions {
@@ -141,21 +168,21 @@ a {
 .chip,
 .lang-btn {
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 253, 249, 0.86);
   color: var(--ink-soft);
   border-radius: 999px;
   cursor: pointer;
   padding: 7px 14px;
   font-size: 16px;
   letter-spacing: 0.04em;
-  opacity: 0.58;
+  opacity: 0.62;
 }
 
 .lang-btn.active,
 .chip:hover,
 .lang-btn:hover {
   opacity: 1;
-  border-color: rgba(12, 109, 138, 0.45);
+  border-color: rgba(11, 106, 132, 0.45);
   color: var(--teal);
 }
 
@@ -212,7 +239,7 @@ a {
 .kicker {
   margin: 0 0 8px;
   color: var(--teal);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   font-size: 28px;
   font-weight: 700;
@@ -221,18 +248,25 @@ a {
 .slide h1,
 .slide h2 {
   margin: 0;
+  font-family: var(--serif);
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1.12;
   color: var(--ink);
 }
 
 .slide h2 {
-  font-size: 68px;
+  font-size: 70px;
+}
+
+.stage[dir="rtl"] .slide h1,
+.stage[dir="rtl"] .slide h2,
+.stage[dir="rtl"] .kicker {
+  font-family: "Frank Ruhl Libre", Heebo, serif;
 }
 
 .founder-line {
   margin: 12px 0 0;
-  font-size: 36px;
+  font-size: 34px;
   font-weight: 600;
   color: var(--gold);
 }
@@ -252,7 +286,7 @@ a {
 
 .cover-copy,
 .closing-copy {
-  padding: 112px 56px 92px 80px;
+  padding: 108px 56px 92px 84px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -260,34 +294,91 @@ a {
 
 .stage[dir="rtl"] .cover-copy,
 .stage[dir="rtl"] .closing-copy {
-  padding: 112px 80px 92px 56px;
+  padding: 108px 84px 92px 56px;
 }
 
 .logo-row {
   display: flex;
   align-items: center;
   gap: 24px;
-  margin-bottom: 32px;
+  margin-bottom: 28px;
 }
 
 .cover h1 {
-  font-size: 64px;
+  font-size: 62px;
   max-width: 860px;
 }
 
 .cover-conference {
   margin: 16px 0 0;
-  font-size: 44px;
-  font-weight: 700;
+  font-family: var(--serif);
+  font-size: 42px;
+  font-weight: 600;
   color: var(--gold);
 }
 
+.stage[dir="rtl"] .cover-conference {
+  font-family: "Frank Ruhl Libre", Heebo, serif;
+}
+
 .cover-welcome {
-  margin: 24px 0 0;
-  font-size: 92px;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--teal);
+  margin: 18px 0 0;
+  font-family: var(--script);
+  font-size: 148px;
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--teal-deep);
+}
+
+.stage[dir="rtl"] .cover-welcome {
+  font-family: Bellefair, "Frank Ruhl Libre", serif;
+  font-size: 108px;
+  line-height: 1.12;
+}
+
+.cover-photos {
+  display: grid;
+  min-height: 0;
+  height: 100%;
+  background: #d9cbb6;
+}
+
+.cover-photos.pair {
+  grid-template-columns: 1.28fr 0.52fr;
+  gap: 14px;
+  padding: 36px 36px 88px 8px;
+  background: transparent;
+  min-height: 0;
+}
+
+.stage[dir="rtl"] .cover-photos.pair {
+  padding: 36px 8px 88px 36px;
+}
+
+.cover-photos.pair .cover-photo,
+.cover-photos.pair .cover-photo img {
+  min-height: 0;
+  height: 100%;
+}
+
+.cover-photos.pair .cover-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #f3eadc, #e6d8c4);
+}
+
+.cover-photos.pair .cover-photo img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.cover-photos.pair .cover-tower {
+  padding: 18px 12px;
 }
 
 .cover-photo,
@@ -297,12 +388,34 @@ a {
   overflow: hidden;
 }
 
+.cover-photos.pair .cover-photo {
+  border-radius: 24px;
+}
+
 .cover-photo img,
 .closing-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
   display: block;
+}
+
+.closing-photo.photo-contain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #f3eadc, #e6d8c4);
+}
+
+.closing-photo.photo-contain img,
+.closing-photo.photo-people.photo-contain img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
 }
 
 .academy-layout,
@@ -311,7 +424,7 @@ a {
 .why-layout,
 .home-layout,
 .photo-lead {
-  margin-top: 24px;
+  margin-top: 22px;
   display: grid;
   gap: 22px;
   height: calc(100% - 176px);
@@ -330,13 +443,14 @@ a {
 }
 
 .figure-card,
-.partner-country,
+.partner-card,
 .time-item,
 .point-list li,
 .point-chip,
-.awaiting-banner {
+.awaiting-banner,
+.vision-partners {
   background: var(--card);
-  border: 1px solid var(--line);
+  border: 1px solid rgba(154, 106, 22, 0.16);
   box-shadow: var(--shadow);
 }
 
@@ -349,21 +463,26 @@ a {
 }
 
 .figure-card strong {
+  font-family: var(--serif);
   font-size: 84px;
   line-height: 0.95;
   color: var(--teal);
 }
 
+.stage[dir="rtl"] .figure-card strong {
+  font-family: "Frank Ruhl Libre", Heebo, serif;
+}
+
 .figure-card span {
   margin-top: 10px;
-  font-size: 36px;
+  font-size: 34px;
   font-weight: 600;
   color: var(--ink);
 }
 
 .academy-photos {
   display: grid;
-  grid-template-rows: 1.2fr 0.8fr;
+  grid-template-columns: 1.22fr 0.78fr;
   gap: 16px;
   min-height: 0;
 }
@@ -372,15 +491,39 @@ a {
   margin: 0;
   overflow: hidden;
   border-radius: 24px;
-  background: #dbe4ee;
+  background: #e4d7c4;
   min-height: 0;
+  border: 1px solid rgba(154, 106, 22, 0.14);
 }
 
 .photo-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
+}
+
+.photo-people img {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.photo-contain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(180deg, #f3eadc, #e6d8c4);
+}
+
+.photo-contain img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
 }
 
 .stand-layout {
@@ -403,13 +546,14 @@ a {
   grid-template-columns: 72px 1fr;
   gap: 16px;
   align-items: center;
-  font-size: 36px;
+  font-size: 34px;
   font-weight: 650;
   line-height: 1.15;
 }
 
 .point-num {
   color: var(--gold);
+  font-family: var(--serif);
   font-size: 32px;
   font-weight: 700;
 }
@@ -417,7 +561,7 @@ a {
 .stand-photos {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1.15fr 0.85fr;
+  grid-template-rows: 1.2fr 0.8fr;
   gap: 14px;
   min-height: 0;
 }
@@ -427,176 +571,270 @@ a {
 }
 
 .partner-grid {
-  margin-top: 22px;
+  margin-top: 14px;
   display: grid;
-  grid-template-columns: 1.35fr 1fr 1.2fr;
-  grid-template-rows: 1.05fr 1fr;
-  grid-template-areas:
-    "czech croatia hungary"
-    "czech lithuania italy";
-  gap: 16px;
-  height: calc(100% - 148px);
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 12px;
+  height: calc(100% - 168px);
 }
 
-.partner-czech {
-  grid-area: czech;
-}
-
-.partner-italy {
-  grid-area: italy;
-}
-
-.partner-country:nth-child(2) {
-  grid-area: croatia;
-}
-
-.partner-country:nth-child(3) {
-  grid-area: hungary;
-}
-
-.partner-country:nth-child(4) {
-  grid-area: lithuania;
-}
-
-.partner-country {
-  border-radius: 24px;
-  padding: 22px 22px 18px;
-  display: flex;
-  flex-direction: column;
+.partner-card {
+  border-radius: 22px;
+  padding: 12px 14px 14px;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  gap: 6px;
   min-width: 0;
   min-height: 0;
-}
-
-.partner-country h3 {
-  margin: 0 0 14px;
-  padding-bottom: 10px;
-  border-bottom: 3px solid rgba(143, 98, 14, 0.35);
-  font-size: 36px;
-  line-height: 1.1;
-  color: var(--gold);
-}
-
-.partner-country ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.partner-country li {
-  font-size: 36px;
-  line-height: 1.2;
-  font-weight: 650;
-  color: var(--ink);
-}
-
-.partner-photos {
-  margin-top: auto;
-  padding-top: 14px;
-  min-height: 0;
-}
-
-.partner-photos.pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  overflow: hidden;
 }
 
 .partner-photo {
   margin: 0;
-  height: 168px;
+  min-height: 0;
   overflow: hidden;
-  border-radius: 16px;
-}
-
-.partner-italy .partner-photo {
-  height: 148px;
+  border-radius: 14px;
+  background: #e8dccb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .partner-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
   display: block;
 }
 
+.photo-credit {
+  margin: 8px 0 0;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(20, 36, 61, 0.48);
+  text-align: end;
+}
+
+.partner-photo.is-pending {
+  background:
+    linear-gradient(180deg, rgba(11, 106, 132, 0.08), rgba(154, 106, 22, 0.14)),
+    #efe4d2;
+}
+
+.partner-country-label {
+  margin: 0;
+  color: var(--gold);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.partner-card h3 {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 28px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.stage[dir="rtl"] .partner-card h3,
+.stage[dir="rtl"] .partner-photo.is-pending {
+  font-family: Heebo, sans-serif;
+}
+
 .vision-layout {
-  grid-template-columns: 0.7fr 1.3fr;
+  grid-template-columns: 0.86fr 1.14fr;
+}
+
+.vision-copy {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 14px;
+  min-height: 0;
+}
+
+.vision-started {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.stage[dir="rtl"] .vision-started {
+  font-family: "Frank Ruhl Libre", Heebo, serif;
 }
 
 .vision-points {
-  align-content: center;
+  align-content: stretch;
+}
+
+.vision-partners {
+  margin: 0;
+  border-radius: 20px;
+  padding: 16px 22px;
+  display: grid;
+  gap: 4px;
+}
+
+.vision-partners span {
+  color: var(--teal);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.vision-partners strong {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.vision-live {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--teal-deep);
+  letter-spacing: 0.02em;
+}
+
+.stage[dir="rtl"] .vision-live {
+  font-family: "Frank Ruhl Libre", Heebo, serif;
+  font-size: 44px;
 }
 
 .vision-hero {
   margin: 0;
   overflow: hidden;
   border-radius: 28px;
-  background: #dbe4ee;
+  background: #8ebfe0;
+  min-width: 0;
   min-height: 0;
+  height: 100%;
+  border: 1px solid rgba(154, 106, 22, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .vision-hero img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
   display: block;
 }
 
 .timeline {
-  margin-top: 28px;
+  position: relative;
+  margin-top: 42px;
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 14px;
-  height: 548px;
+  gap: 16px;
+  height: 430px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 48px;
+  left: 6%;
+  right: 6%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold-soft), var(--teal));
 }
 
 .time-item {
-  border-radius: 24px;
-  padding: 28px 16px;
+  position: relative;
+  border-radius: 26px;
+  padding: 92px 20px 32px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   min-width: 0;
+  background:
+    linear-gradient(180deg, #fffdf9 0%, #f4ead8 100%);
+  border-top: 6px solid var(--gold-soft);
 }
 
 .time-item.is-end {
-  background: #e7f6fb;
-  border-color: rgba(12, 109, 138, 0.28);
+  background: linear-gradient(180deg, #0d7694, #08485c);
+  border-color: transparent;
+  border-top-color: #f0d59a;
+  color: #fffdf9;
 }
 
 .time-index {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--card);
+  border: 3px solid var(--gold);
   color: var(--gold);
-  font-size: 28px;
+  font-family: var(--serif);
+  font-size: 26px;
   font-weight: 700;
+  z-index: 1;
+}
+
+.time-item.is-end .time-index {
+  background: #fffdf9;
+  border-color: #f0d59a;
+  color: var(--teal-deep);
 }
 
 .time-item time {
   display: block;
-  margin-top: 16px;
+  margin-top: 0;
   color: var(--teal);
-  font-size: 32px;
+  font-family: var(--serif);
+  font-size: 36px;
   font-weight: 700;
   line-height: 1.15;
 }
 
 .time-item p {
-  margin: 16px 0 0;
+  margin: 18px 0 0;
   font-size: 36px;
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.22;
+}
+
+.time-item.is-end time,
+.time-item.is-end p {
+  color: #fffdf9;
+}
+
+.stage[dir="rtl"] .time-item time,
+.stage[dir="rtl"] .time-index {
+  font-family: "Frank Ruhl Libre", Heebo, serif;
 }
 
 .awaiting-banner {
-  margin: 20px 0 0;
-  padding: 16px 28px;
+  margin: 22px 0 0;
+  padding: 18px 28px;
   border-radius: 18px;
   font-size: 36px;
   font-weight: 700;
   color: var(--ink);
   text-align: center;
+  background: linear-gradient(90deg, rgba(154, 106, 22, 0.12), rgba(11, 106, 132, 0.12));
 }
 
 .photo-lead {
@@ -620,7 +858,7 @@ a {
 .point-chip {
   border-radius: 999px;
   padding: 12px 24px;
-  font-size: 36px;
+  font-size: 34px;
   font-weight: 700;
 }
 
@@ -649,33 +887,41 @@ a {
 }
 
 .point-list.compact li {
-  font-size: 36px;
+  font-size: 34px;
   padding: 14px 18px;
 }
 
 .closing-copy h2 {
-  font-size: 68px;
+  font-size: 64px;
 }
 
 .closing-points {
   list-style: none;
-  margin: 24px 0 0;
+  margin: 22px 0 0;
   padding: 0;
   display: grid;
-  gap: 14px;
+  gap: 12px;
 }
 
 .closing-points li {
-  font-size: 38px;
+  font-size: 36px;
   font-weight: 650;
   line-height: 1.15;
 }
 
 .closing-thanks {
-  margin: 28px 0 0;
-  font-size: 56px;
-  font-weight: 700;
-  color: var(--teal);
+  margin: 22px 0 0;
+  font-family: var(--script);
+  font-size: 132px;
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--teal-deep);
+}
+
+.stage[dir="rtl"] .closing-thanks {
+  font-family: Bellefair, "Frank Ruhl Libre", serif;
+  font-size: 108px;
+  line-height: 1.12;
 }
 
 .progress-wrap {
@@ -686,7 +932,7 @@ a {
 .progress {
   height: 4px;
   border-radius: 999px;
-  background: rgba(11, 31, 58, 0.1);
+  background: rgba(20, 36, 61, 0.1);
   overflow: hidden;
 }
 
@@ -751,7 +997,7 @@ a {
   position: absolute;
   inset: 0;
   z-index: 40;
-  background: rgba(243, 247, 251, 0.97);
+  background: rgba(246, 241, 232, 0.97);
   padding: 36px;
   overflow: auto;
 }
@@ -778,7 +1024,7 @@ a {
   cursor: pointer;
   min-height: 180px;
   overflow: hidden;
-  background: #fff;
+  background: #fffdf9;
   border: 1px solid var(--line);
   border-radius: 18px;
 }
@@ -808,7 +1054,7 @@ a {
   padding: 0;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 253, 249, 0.88);
   color: var(--ink);
   cursor: pointer;
   opacity: 0.5;
@@ -834,7 +1080,7 @@ a {
 
 .slide-arrow:hover:not(:disabled) {
   opacity: 1;
-  border-color: rgba(12, 109, 138, 0.45);
+  border-color: rgba(11, 106, 132, 0.45);
   color: var(--teal);
 }
 

@@ -1,8 +1,8 @@
 # Kenes 2027 Presentation
 
-Interactive bilingual keynote for Dr. Moshe Cohen’s 20th Conference.
+Interactive bilingual keynote for Dr. Moshe Cohen’s 20th Annual Conference.
 
-Presents Medical Doctor Academy’s 20 years, European partner universities, and the Eilat medical faculty vision.
+Presents Medical Doctor Academy’s years of guidance, European partner universities, and the Eilat medical faculty vision.
 
 ## Present
 
@@ -16,4 +16,4 @@ npm run dev
 - `F` toggles fullscreen
 - `EN` / `עברית` switches language (Hebrew is RTL)
 
-Photographs and logos are the verified event, student, campus, and official brand assets supplied for this presentation. The projected Eilat faculty image is the approved campus render.
+Photographs and logos are the verified event, student, campus, and official brand assets supplied for this presentation. The Eilat faculty image is the approved full-width campus render. Five partner-campus photographs are from Wikimedia Commons and are credited on the partner slide.
