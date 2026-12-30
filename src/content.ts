@@ -7,26 +7,38 @@ export const photos = {
     eilat: '/images/logo-eilat.png',
   },
   marina: '/images/eilat-marina.jpg',
-  faculty: '/images/campus-projected-faculty-eilat.jpg',
-  classroom: '/images/students-classroom.jpg',
+  faculty: '/images/pyramid-full-wide.jpg',
+  classroom: '/images/classroom-lab-students.jpg',
+  coverClassroom: '/images/classroom-premed-students.jpg',
+  alonTower: '/images/alon-tower-brochure.jpg',
   graduatesLab: '/images/graduates-lab.jpg',
   graduatesCoats: '/images/graduates-coats.jpg',
   manhattan: '/images/manhattan-skyline.jpg',
   stockholm: '/images/stockholm-students.jpg',
   stageWide: '/images/eilat-event-42-stage-wide.jpg',
-  audience: '/images/eilat-event-17-audience-wide.jpg',
+  studentsClosing: '/images/students-smiling-lecture-hall.jpg',
   signing: '/images/signing-ceremony-01-seven-men-at-signing-table.jpg',
   signingWide: '/images/signing-ceremony-04-signing-table-wide-declaration-screen.jpg',
   kirya: '/images/kirya-lecture-classroom.jpg',
   kiryaEntrance: '/images/kirya-entrance.jpg',
+  charlesFirst: '/images/campus-charles-first.jpg',
+  charlesSecond: '/images/campus-charles-second.jpg',
+  palacky: '/images/campus-palacky.jpg',
+  zagreb: '/images/campus-zagreb.jpg',
   debrecenCampus: '/images/campus-debrecen.jpg',
+  lsmu: '/images/campus-lsmu.jpg',
+  humanitas: '/images/campus-humanitas.jpg',
   cattolica: '/images/campus-cattolica.jpg',
   unicamillus: '/images/campus-unicamillus.jpg',
-  lsmu: '/images/campus-lsmu.jpg',
 } as const
 
+export const coverPhotos = [
+  { src: photos.coverClassroom, kind: 'people' },
+  { src: photos.alonTower, kind: 'tower' },
+] as const
+
 export const overviewThumbs = [
-  photos.marina,
+  photos.coverClassroom,
   photos.classroom,
   photos.stockholm,
   photos.debrecenCampus,
@@ -35,7 +47,7 @@ export const overviewThumbs = [
   photos.signing,
   photos.marina,
   photos.kiryaEntrance,
-  photos.audience,
+  photos.studentsClosing,
 ] as const
 
 export const copy = {
@@ -47,7 +59,7 @@ export const copy = {
     close: 'Close',
     slides: [
       'Cover',
-      '20 Years',
+      '21 Years',
       'What Sets Us Apart',
       'Partner Universities',
       'The Vision',
@@ -59,17 +71,17 @@ export const copy = {
     ],
     cover: {
       brand: 'Medical Doctor Academy',
-      conference: '20th Conference',
+      conference: '20th Annual Conference',
       welcome: 'Welcome',
     },
     academy: {
       kicker: 'Medical Doctor Academy',
-      title: '20 Years',
+      title: '21 Years',
       founder: 'Founded by Dr. Moshe Cohen',
       figures: [
         { value: '2006', label: 'Founded in Tel Aviv' },
-        { value: '20', label: 'Years of guidance' },
-        { value: '4,000+', label: 'Alumni' },
+        { value: '21', label: 'Years of guidance' },
+        { value: '5,000+', label: 'Alumni' },
       ],
     },
     stand: {
@@ -86,44 +98,66 @@ export const copy = {
     partners: {
       kicker: 'Partner Universities',
       title: 'Across Europe',
-      groups: [
+      credit: 'Campus photos: Wikimedia Commons',
+      universities: [
         {
+          name: 'Charles University, First Faculty',
           country: 'Czech Republic',
-          universities: [
-            'Charles University, First Faculty of Medicine',
-            'Charles University, Second Faculty of Medicine',
-            'Palacky University',
-          ],
+          photo: photos.charlesFirst,
         },
         {
+          name: 'Charles University, Second Faculty',
+          country: 'Czech Republic',
+          photo: photos.charlesSecond,
+        },
+        {
+          name: 'Palacký University',
+          country: 'Czech Republic',
+          photo: photos.palacky,
+        },
+        {
+          name: 'University of Zagreb',
           country: 'Croatia',
-          universities: ['Zagreb University'],
+          photo: photos.zagreb,
         },
         {
+          name: 'University of Debrecen',
           country: 'Hungary',
-          universities: ['Debrecen University'],
-          photos: [photos.debrecenCampus],
+          photo: photos.debrecenCampus,
         },
         {
+          name: 'Lithuanian University of Health Sciences',
           country: 'Lithuania',
-          universities: ['Lithuanian University of Health Sciences'],
-          photos: [photos.lsmu],
+          photo: photos.lsmu,
         },
         {
+          name: 'Humanitas University',
           country: 'Italy',
-          universities: [
-            'Humanitas University',
-            'Unicamillus University, Rome',
-            'Università Cattolica del Sacro Cuore',
-          ],
-          photos: [photos.unicamillus, photos.cattolica],
+          photo: photos.humanitas,
+        },
+        {
+          name: 'Unicamillus University',
+          country: 'Italy',
+          photo: photos.unicamillus,
+        },
+        {
+          name: 'Università Cattolica del Sacro Cuore',
+          country: 'Italy',
+          photo: photos.cattolica,
         },
       ],
     },
     vision: {
       kicker: 'The Vision',
       title: 'Medicine Begins in Eilat',
-      points: ['Begin studies in Eilat', 'European MD from Debrecen', 'Study · Work · Live'],
+      started: 'A project started five years ago',
+      reasons: [
+        'Addressing the shortage of doctors in the South',
+        'A new path to begin medical studies in Israel',
+      ],
+      partnersLabel: 'Partners',
+      partners: 'University of Debrecen · Eilat',
+      live: 'Study · Work · Live',
       faculty: 'Projected Faculty of Medicine in Eilat',
     },
     timeline: {
@@ -131,7 +165,7 @@ export const copy = {
       title: 'Toward September 2027',
       awaiting: 'Hungarian approval awaited',
       items: [
-        { date: 'Sep 2025', label: 'Principle approval' },
+        { date: 'Sep 2025', label: 'Approval in principle' },
         { date: 'Mar 2026', label: 'Campus lease signed' },
         { date: 'Mar 2026', label: 'Senate resolution' },
         { date: 'Sep 2026', label: 'Cornerstone ceremony' },
@@ -162,12 +196,7 @@ export const copy = {
     closing: {
       kicker: 'Medical Doctor Academy',
       title: 'The Next Chapter',
-      points: [
-        'Twenty years of guidance',
-        'Partners across Europe',
-        'Stockholm and Manhattan',
-        'Eilat, September 2027',
-      ],
+      points: ['20+ years of guidance', 'Partners across Europe', 'Eilat, September 2027'],
       thanks: 'Thank you',
     },
   },
@@ -179,7 +208,7 @@ export const copy = {
     close: 'סגירה',
     slides: [
       'פתיחה',
-      '20 שנה',
+      '21 שנה',
       'מה מייחד אותנו',
       'אוניברסיטאות שותפות',
       'החזון',
@@ -191,17 +220,17 @@ export const copy = {
     ],
     cover: {
       brand: 'אקדמיית מדיקל דוקטור',
-      conference: 'הכנס ה-20',
+      conference: 'הכנס השנתי ה-20',
       welcome: 'ברוכים הבאים',
     },
     academy: {
       kicker: 'מדיקל דוקטור',
-      title: '20 שנה',
+      title: '21 שנה',
       founder: 'נוסדה על ידי ד״ר משה כהן',
       figures: [
         { value: '2006', label: 'נוסדה בתל אביב' },
-        { value: '20', label: 'שנות ליווי' },
-        { value: '4,000+', label: 'בוגרים' },
+        { value: '21', label: 'שנות ליווי' },
+        { value: '5,000+', label: 'בוגרים' },
       ],
     },
     stand: {
@@ -218,44 +247,66 @@ export const copy = {
     partners: {
       kicker: 'אוניברסיטאות שותפות',
       title: 'ברחבי אירופה',
-      groups: [
+      credit: 'צילומי קמפוס: ויקישיתוף',
+      universities: [
         {
+          name: 'אוניברסיטת צ’ארלס, הפקולטה הראשונה',
           country: 'צ׳כיה',
-          universities: [
-            'אוניברסיטת צ’ארלס, הפקולטה הראשונה לרפואה',
-            'אוניברסיטת צ’ארלס, הפקולטה השנייה לרפואה',
-            'אוניברסיטת פאלצקי',
-          ],
+          photo: photos.charlesFirst,
         },
         {
+          name: 'אוניברסיטת צ’ארלס, הפקולטה השנייה',
+          country: 'צ׳כיה',
+          photo: photos.charlesSecond,
+        },
+        {
+          name: 'אוניברסיטת פאלצקי',
+          country: 'צ׳כיה',
+          photo: photos.palacky,
+        },
+        {
+          name: 'אוניברסיטת זאגרב',
           country: 'קרואטיה',
-          universities: ['אוניברסיטת זאגרב'],
+          photo: photos.zagreb,
         },
         {
+          name: 'אוניברסיטת דברצן',
           country: 'הונגריה',
-          universities: ['אוניברסיטת דברצן'],
-          photos: [photos.debrecenCampus],
+          photo: photos.debrecenCampus,
         },
         {
+          name: 'האוניברסיטה הליטאית למדעי הבריאות',
           country: 'ליטא',
-          universities: ['האוניברסיטה הליטאית למדעי הבריאות'],
-          photos: [photos.lsmu],
+          photo: photos.lsmu,
         },
         {
+          name: 'אוניברסיטת הומניטאס',
           country: 'איטליה',
-          universities: [
-            'אוניברסיטת הומניטאס',
-            'אוניברסיטת Unicamillus, רומא',
-            'האוניברסיטה הקתולית של הלב הקדוש',
-          ],
-          photos: [photos.unicamillus, photos.cattolica],
+          photo: photos.humanitas,
+        },
+        {
+          name: 'אוניברסיטת Unicamillus',
+          country: 'איטליה',
+          photo: photos.unicamillus,
+        },
+        {
+          name: 'האוניברסיטה הקתולית של הלב הקדוש',
+          country: 'איטליה',
+          photo: photos.cattolica,
         },
       ],
     },
     vision: {
       kicker: 'החזון',
       title: 'לימודי רפואה מתחילים באילת',
-      points: ['להתחיל את הלימודים באילת', 'תואר MD אירופי מדברצן', 'ללמוד · לעבוד · לחיות'],
+      started: 'פרויקט שהחל לפני חמש שנים',
+      reasons: [
+        'מענה למחסור ברופאים בדרום',
+        'דרך חדשה להתחיל לימודי רפואה בישראל',
+      ],
+      partnersLabel: 'שותפים',
+      partners: 'אוניברסיטת דברצן · אילת',
+      live: 'ללמוד · לעבוד · לחיות',
       faculty: 'הפקולטה לרפואה המתוכננת באילת',
     },
     timeline: {
@@ -289,7 +340,7 @@ export const copy = {
     closing: {
       kicker: 'מדיקל דוקטור',
       title: 'הפרק הבא',
-      points: ['עשרים שנות ליווי', 'שותפים ברחבי אירופה', 'סטוקהולם ומנהטן', 'אילת, ספטמבר 2027'],
+      points: ['יותר מ-20 שנות ליווי', 'שותפים ברחבי אירופה', 'אילת, ספטמבר 2027'],
       thanks: 'תודה',
     },
   },

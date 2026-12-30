@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { copy, overviewThumbs, photos, type Lang } from './content'
+import { copy, coverPhotos, overviewThumbs, photos, type Lang } from './content'
 
 const SLIDE_COUNT = 10
 const STAGE_W = 1920
@@ -280,13 +280,20 @@ export default function App() {
                 </p>
                 <p className="cover-welcome">{t.cover.welcome}</p>
               </div>
-              <figure className="cover-photo">
-                <img src={photos.marina} alt="" />
-              </figure>
+              <div className={`cover-photos ${coverPhotos.length > 1 ? 'pair' : ''}`}>
+                {coverPhotos.map((photo) => (
+                  <figure
+                    className={`cover-photo ${photo.kind === 'tower' ? 'cover-tower' : 'cover-classroom'}`}
+                    key={photo.src}
+                  >
+                    <img src={photo.src} alt="" />
+                  </figure>
+                ))}
+              </div>
             </div>
           </section>
 
-          <section className={slideClass(1)}>
+          <section className={`${slideClass(1)} academy`}>
             <p className="kicker">{t.academy.kicker}</p>
             <h2>{t.academy.title}</h2>
             <p className="founder-line">
@@ -304,10 +311,10 @@ export default function App() {
                 ))}
               </div>
               <div className="academy-photos">
-                <figure className="photo-frame photo-main">
+                <figure className="photo-frame academy-lab">
                   <img src={photos.classroom} alt="" />
                 </figure>
-                <figure className="photo-frame">
+                <figure className="photo-frame academy-grads">
                   <img src={photos.graduatesCoats} alt="" />
                 </figure>
               </div>
@@ -329,48 +336,36 @@ export default function App() {
                 ))}
               </ol>
               <div className="stand-photos">
-                <figure className="photo-frame">
+                <figure className="photo-frame photo-people">
                   <img src={photos.stockholm} alt="" />
                 </figure>
                 <figure className="photo-frame">
                   <img src={photos.manhattan} alt="" />
                 </figure>
-                <figure className="photo-frame">
+                <figure className="photo-frame photo-people">
                   <img src={photos.graduatesLab} alt="" />
                 </figure>
               </div>
             </div>
           </section>
 
-          <section className={slideClass(3)}>
+          <section className={`${slideClass(3)} partners`}>
             <p className="kicker">{t.partners.kicker}</p>
             <h2>{t.partners.title}</h2>
             <div className="partner-grid">
-              {t.partners.groups.map((group) => (
-                <article
-                  className={`partner-country partner-${group.country === 'Italy' || group.country === 'איטליה' ? 'italy' : group.country === 'Czech Republic' || group.country === 'צ׳כיה' ? 'czech' : 'plain'}`}
-                  key={group.country}
-                >
-                  <h3>{group.country}</h3>
-                  <ul>
-                    {group.universities.map((name) => (
-                      <li key={name}>
-                        <RichText text={name} />
-                      </li>
-                    ))}
-                  </ul>
-                  {'photos' in group && group.photos ? (
-                    <div className={`partner-photos ${group.photos.length > 1 ? 'pair' : ''}`}>
-                      {group.photos.map((src) => (
-                        <figure className="partner-photo" key={src}>
-                          <img src={src} alt="" />
-                        </figure>
-                      ))}
-                    </div>
-                  ) : null}
+              {t.partners.universities.map((university) => (
+                <article className="partner-card" key={university.name}>
+                  <figure className="partner-photo">
+                    <img src={university.photo} alt="" />
+                  </figure>
+                  <p className="partner-country-label">{university.country}</p>
+                  <h3>
+                    <RichText text={university.name} />
+                  </h3>
                 </article>
               ))}
             </div>
+            <p className="photo-credit">{t.partners.credit}</p>
           </section>
 
           <section className={slideClass(4)}>
@@ -379,23 +374,37 @@ export default function App() {
               <RichText text={t.vision.title} />
             </h2>
             <div className="vision-layout">
-              <ol className="point-list vision-points">
-                {t.vision.points.map((point, i) => (
-                  <li key={point}>
-                    <span className="point-num ltr">{String(i + 1).padStart(2, '0')}</span>
-                    <span>
-                      <RichText text={point} />
-                    </span>
-                  </li>
-                ))}
-              </ol>
+              <div className="vision-copy">
+                <p className="vision-started">
+                  <RichText text={t.vision.started} />
+                </p>
+                <ol className="point-list vision-points">
+                  {t.vision.reasons.map((point, i) => (
+                    <li key={point}>
+                      <span className="point-num ltr">{String(i + 1).padStart(2, '0')}</span>
+                      <span>
+                        <RichText text={point} />
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+                <p className="vision-partners">
+                  <span>{t.vision.partnersLabel}</span>
+                  <strong>
+                    <RichText text={t.vision.partners} />
+                  </strong>
+                </p>
+                <p className="vision-live">
+                  <RichText text={t.vision.live} />
+                </p>
+              </div>
               <figure className="vision-hero">
                 <img src={photos.faculty} alt={t.vision.faculty} />
               </figure>
             </div>
           </section>
 
-          <section className={slideClass(5)}>
+          <section className={`${slideClass(5)} timeline-slide`}>
             <p className="kicker">
               <RichText text={t.timeline.kicker} />
             </p>
@@ -429,14 +438,14 @@ export default function App() {
             </p>
             <h2>{t.cornerstone.title}</h2>
             <div className="photo-lead">
-              <figure className="photo-frame photo-hero">
+              <figure className="photo-frame photo-hero photo-people">
                 <img src={photos.signing} alt="" />
               </figure>
               <div className="photo-side">
-                <figure className="photo-frame">
+                <figure className="photo-frame photo-people">
                   <img src={photos.stageWide} alt="" />
                 </figure>
-                <figure className="photo-frame">
+                <figure className="photo-frame photo-people">
                   <img src={photos.signingWide} alt="" />
                 </figure>
               </div>
@@ -524,8 +533,8 @@ export default function App() {
                 </ul>
                 <p className="closing-thanks">{t.closing.thanks}</p>
               </div>
-              <figure className="closing-photo">
-                <img src={photos.audience} alt="" />
+              <figure className="closing-photo photo-people">
+                <img src={photos.studentsClosing} alt="" />
               </figure>
             </div>
           </section>
