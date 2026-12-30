@@ -283,7 +283,7 @@ export default function App() {
               <div className={`cover-photos ${coverPhotos.length > 1 ? 'pair' : ''}`}>
                 {coverPhotos.map((photo) => (
                   <figure
-                    className={`cover-photo photo-contain ${photo.kind === 'tower' ? 'cover-tower' : 'photo-people'}`}
+                    className={`cover-photo ${photo.kind === 'tower' ? 'cover-tower' : 'cover-classroom'}`}
                     key={photo.src}
                   >
                     <img src={photo.src} alt="" />
@@ -293,7 +293,7 @@ export default function App() {
             </div>
           </section>
 
-          <section className={slideClass(1)}>
+          <section className={`${slideClass(1)} academy`}>
             <p className="kicker">{t.academy.kicker}</p>
             <h2>{t.academy.title}</h2>
             <p className="founder-line">
@@ -311,10 +311,10 @@ export default function App() {
                 ))}
               </div>
               <div className="academy-photos">
-                <figure className="photo-frame photo-contain">
+                <figure className="photo-frame academy-lab">
                   <img src={photos.classroom} alt="" />
                 </figure>
-                <figure className="photo-frame photo-contain">
+                <figure className="photo-frame academy-grads">
                   <img src={photos.graduatesCoats} alt="" />
                 </figure>
               </div>
@@ -349,13 +349,13 @@ export default function App() {
             </div>
           </section>
 
-          <section className={slideClass(3)}>
+          <section className={`${slideClass(3)} partners`}>
             <p className="kicker">{t.partners.kicker}</p>
             <h2>{t.partners.title}</h2>
             <div className="partner-grid">
               {t.partners.universities.map((university) => (
                 <article className="partner-card" key={university.name}>
-                  <figure className="partner-photo photo-contain">
+                  <figure className="partner-photo">
                     <img src={university.photo} alt="" />
                   </figure>
                   <p className="partner-country-label">{university.country}</p>
@@ -404,7 +404,7 @@ export default function App() {
             </div>
           </section>
 
-          <section className={slideClass(5)}>
+          <section className={`${slideClass(5)} timeline-slide`}>
             <p className="kicker">
               <RichText text={t.timeline.kicker} />
             </p>
@@ -533,7 +533,7 @@ export default function App() {
                 </ul>
                 <p className="closing-thanks">{t.closing.thanks}</p>
               </div>
-              <figure className="closing-photo photo-contain photo-people">
+              <figure className="closing-photo photo-people">
                 <img src={photos.studentsClosing} alt="" />
               </figure>
             </div>

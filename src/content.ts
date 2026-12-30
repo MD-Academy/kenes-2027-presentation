@@ -150,10 +150,10 @@ export const copy = {
     vision: {
       kicker: 'The Vision',
       title: 'Medicine Begins in Eilat',
-      started: 'Five years in the making',
+      started: 'A project started five years ago',
       reasons: [
-        'Doctors for the South and periphery',
-        'Begin medical studies in Israel, European standards',
+        'Addressing the shortage of doctors in the South',
+        'A new path to begin medical studies in Israel',
       ],
       partnersLabel: 'Partners',
       partners: 'University of Debrecen · Eilat',
@@ -165,7 +165,7 @@ export const copy = {
       title: 'Toward September 2027',
       awaiting: 'Hungarian approval awaited',
       items: [
-        { date: 'Sep 2025', label: 'Principle approval' },
+        { date: 'Sep 2025', label: 'Approval in principle' },
         { date: 'Mar 2026', label: 'Campus lease signed' },
         { date: 'Mar 2026', label: 'Senate resolution' },
         { date: 'Sep 2026', label: 'Cornerstone ceremony' },
@@ -299,10 +299,10 @@ export const copy = {
     vision: {
       kicker: 'החזון',
       title: 'לימודי רפואה מתחילים באילת',
-      started: 'חמש שנים של עשייה',
+      started: 'פרויקט שהחל לפני חמש שנים',
       reasons: [
-        'רופאים לדרום ולפריפריה',
-        'להתחיל רפואה בישראל, ברמה אירופית',
+        'מענה למחסור ברופאים בדרום',
+        'דרך חדשה להתחיל לימודי רפואה בישראל',
       ],
       partnersLabel: 'שותפים',
       partners: 'אוניברסיטת דברצן · אילת',
