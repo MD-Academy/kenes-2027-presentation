@@ -367,7 +367,7 @@ export default function App() {
                 </p>
               </div>
               <figure className="abroad-map">
-                <img src="/images/world-routes.svg" alt="World map with routes from Israel to Europe and North America" />
+                <img src="/images/world-routes.svg" alt="World map with routes from Israel to European partner cities" />
               </figure>
             </div>
           </section>
