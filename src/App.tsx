@@ -480,6 +480,9 @@ export default function App() {
             <p className="tours-lead">
               <RichText text={t.tours.lead} />
             </p>
+            <p className="tours-destinations">
+              <RichText text={t.tours.destinations} />
+            </p>
             <div className="chip-wrap tours-points">
               {t.tours.points.map((point) => (
                 <span className="fact-chip" key={point}>
@@ -643,7 +646,6 @@ export default function App() {
                       </li>
                     ))}
                   </ul>
-                  <div className="bridge-room" />
                 </article>
               </div>
               <div className="closing-footer">
