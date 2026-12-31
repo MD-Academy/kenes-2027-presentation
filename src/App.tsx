@@ -448,7 +448,7 @@ export default function App() {
                   <RichText text={t.doctors.follow} />
                 </p>
                 <figure className="photo-frame doctors-group">
-                  <img src={photos.graduatesZagreb} alt="" />
+                  <img src={photos.studentsCertificates} alt="" />
                 </figure>
               </div>
             </div>
