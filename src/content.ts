@@ -5,6 +5,7 @@ export const photos = {
     mda: '/images/logo-mda.png',
     debrecen: '/images/logo-debrecen.png',
     eilat: '/images/logo-eilat.png',
+    eilatNew: '/images/logo-eilat-new-transparent.png',
   },
   marina: '/images/eilat-marina.jpg',
   faculty: '/images/pyramid-full-wide.jpg',
@@ -12,10 +13,11 @@ export const photos = {
   coverClassroom: '/images/classroom-premed-students.jpg',
   alonTower: '/images/alon-tower-brochure.jpg',
   graduatesLab: '/images/graduates-lab.jpg',
-  graduatesCoats: '/images/graduates-coats.jpg',
+  studentsSlide2: '/images/students-slide2.jpg',
   manhattan: '/images/manhattan-skyline.jpg',
   stockholm: '/images/stockholm-students.jpg',
   stageWide: '/images/eilat-event-42-stage-wide.jpg',
+  tapestry: '/images/tapestry.jpg',
   studentsClosing: '/images/students-smiling-lecture-hall.jpg',
   signing: '/images/signing-ceremony-01-seven-men-at-signing-table.jpg',
   signingWide: '/images/signing-ceremony-04-signing-table-wide-declaration-screen.jpg',
@@ -30,6 +32,12 @@ export const photos = {
   humanitas: '/images/campus-humanitas.jpg',
   cattolica: '/images/campus-cattolica.jpg',
   unicamillus: '/images/campus-unicamillus.jpg',
+  campusExteriorA: '/images/slide9-01-exterior.jpg',
+  campusExteriorB: '/images/slide9-02-exterior.jpg',
+  campusLobbyA: '/images/slide9-03-lobby.jpg',
+  campusLobbyB: '/images/slide9-04-lobby.jpg',
+  campusLabA: '/images/slide9-05-lab.jpg',
+  campusLabB: '/images/slide9-06-lab.jpg',
 } as const
 
 export const coverPhotos = [
@@ -37,16 +45,38 @@ export const coverPhotos = [
   { src: photos.alonTower, kind: 'tower' },
 ] as const
 
+export const partnerLogos = [
+  { src: '/images/logo-charles-first.png', alt: 'Charles University, First Faculty of Medicine' },
+  { src: '/images/logo-charles-second.png', alt: 'Charles University, Second Faculty of Medicine' },
+  { src: '/images/logo-palacky.png', alt: 'Palacký University Olomouc' },
+  { src: '/images/logo-partner-debrecen.png', alt: 'University of Debrecen' },
+  { src: '/images/logo-zagreb.png', alt: 'University of Zagreb' },
+  { src: '/images/logo-humanitas.png', alt: 'Humanitas University' },
+  { src: '/images/logo-unicamillus.png', alt: 'UniCamillus' },
+  { src: '/images/logo-cattolica.png', alt: 'Università Cattolica del Sacro Cuore' },
+  { src: '/images/logo-lsmu.png', alt: 'Lithuanian University of Health Sciences' },
+] as const
+
+export const campusGallery = [
+  photos.campusExteriorA,
+  photos.campusExteriorB,
+  photos.campusLobbyA,
+  photos.campusLobbyB,
+  photos.campusLabA,
+  photos.campusLabB,
+] as const
+
 export const overviewThumbs = [
   photos.coverClassroom,
-  photos.classroom,
+  photos.studentsSlide2,
   photos.stockholm,
   photos.debrecenCampus,
   photos.faculty,
   photos.stageWide,
-  photos.signing,
+  photos.tapestry,
   photos.marina,
-  photos.kiryaEntrance,
+  photos.campusExteriorA,
+  photos.charlesFirst,
   photos.studentsClosing,
 ] as const
 
@@ -60,13 +90,14 @@ export const copy = {
     slides: [
       'Cover',
       '21 Years',
-      'What Sets Us Apart',
+      'About Us',
       'Partner Universities',
-      'The Vision',
-      'Timeline',
-      'Cornerstone',
-      'Why Eilat',
-      'Home in Eilat',
+      'Eilat Campus',
+      'The Road Ahead',
+      'Declaration Signing',
+      'Eilat',
+      'Campus',
+      'Partner Universities',
       'Closing',
     ],
     cover: {
@@ -80,19 +111,18 @@ export const copy = {
       founder: 'Founded by Dr. Moshe Cohen',
       figures: [
         { value: '2006', label: 'Founded in Tel Aviv' },
-        { value: '21', label: 'Years of guidance' },
-        { value: '5,000+', label: 'Alumni' },
+        { value: '21', label: 'Years of education' },
+        { value: '6,000+', label: 'Alumni' },
+        { value: '2,000+', label: 'Senior physicians' },
       ],
     },
-    stand: {
+    about: {
       kicker: 'Medical Doctor Academy',
-      title: 'What Sets Us Apart',
+      title: 'About Us',
       points: [
-        'First of its kind in Israel',
-        'Stockholm and Manhattan branches',
-        'Exams in Israel, examiners flown in',
-        'Official university representative',
-        'Home of Israeli medical students in Europe',
+        'International branches and activity',
+        'Student support and guidance throughout the years',
+        'Rated 5 out of 5 on Google for academic excellence',
       ],
     },
     partners: {
@@ -149,49 +179,42 @@ export const copy = {
     },
     vision: {
       kicker: 'The Vision',
-      title: 'Medicine Begins in Eilat',
-      started: 'A project started five years ago',
-      reasons: [
+      title: 'University of Debrecen Faculty of Medicine, Eilat Campus',
+      facts: [
+        'A project started five years ago',
         'Addressing the shortage of doctors in the South',
         'A new path to begin medical studies in Israel',
+        'Partner Universities',
+        'Study · Work · Live',
       ],
-      partnersLabel: 'Partners',
-      partners: 'University of Debrecen · Eilat',
-      live: 'Study · Work · Live',
       faculty: 'Projected Faculty of Medicine in Eilat',
     },
     timeline: {
       kicker: 'The Road Ahead',
       title: 'Toward September 2027',
-      awaiting: 'Hungarian approval awaited',
       items: [
-        { date: 'Sep 2025', label: 'Approval in principle' },
-        { date: 'Mar 2026', label: 'Campus lease signed' },
-        { date: 'Mar 2026', label: 'Senate resolution' },
-        { date: 'Sep 2026', label: 'Cornerstone ceremony' },
-        { date: 'Oct 2026', label: 'Conditional license' },
-        { date: 'Sep 2027', label: 'Expected start' },
+        { date: '2006', label: 'Medical Doctor Academy founded in Tel Aviv' },
+        { date: '', label: 'Partner universities across Europe' },
+        { date: '2021', label: 'Eilat project begins' },
+        { date: 'September 2026', label: 'Declaration signing in Eilat' },
+        { date: 'September 2027', label: 'Campus opening' },
       ],
     },
     cornerstone: {
       kicker: '9 September 2026',
-      title: 'Cornerstone in Eilat',
-      points: ['Historic cornerstone event', 'Declaration of Understanding'],
+      title: 'Declaration Signing Ceremony',
     },
     why: {
-      kicker: 'Eilat',
-      title: 'Why Eilat',
+      title: 'Eilat',
       points: [
         'Strengthen the South',
         'Abraham Accords bridge',
-        'Attract new olim',
+        'Attract international students',
         'Year-round student life',
       ],
     },
-    home: {
-      kicker: 'Eilat Campus',
-      title: 'A Home in Eilat',
-      points: ['HaKirya HaAcademit', 'Clinical training with Clalit', 'Yoseftal Medical Center'],
+    logos: {
+      title: 'Partner Universities',
     },
     closing: {
       kicker: 'Medical Doctor Academy',
@@ -209,13 +232,14 @@ export const copy = {
     slides: [
       'פתיחה',
       '21 שנה',
-      'מה מייחד אותנו',
+      'אודותינו',
       'אוניברסיטאות שותפות',
-      'החזון',
-      'ציר זמן',
-      'אבן הפינה',
-      'מדוע אילת',
-      'בית באילת',
+      'קמפוס אילת',
+      'הדרך קדימה',
+      'חתימת ההצהרה',
+      'אילת',
+      'הקמפוס',
+      'אוניברסיטאות שותפות',
       'סיום',
     ],
     cover: {
@@ -229,19 +253,18 @@ export const copy = {
       founder: 'נוסדה על ידי ד״ר משה כהן',
       figures: [
         { value: '2006', label: 'נוסדה בתל אביב' },
-        { value: '21', label: 'שנות ליווי' },
-        { value: '5,000+', label: 'בוגרים' },
+        { value: '21', label: 'שנות חינוך' },
+        { value: '6,000+', label: 'בוגרים' },
+        { value: '2,000+', label: 'רופאים בכירים' },
       ],
     },
-    stand: {
+    about: {
       kicker: 'מדיקל דוקטור',
-      title: 'מה מייחד אותנו',
+      title: 'אודותינו',
       points: [
-        'המכינה הראשונה מסוגה בישראל',
-        'סניפים בסטוקהולם ובמנהטן',
-        'מבחנים בישראל, בוחנים מוטסים',
-        'נציגות רשמית של האוניברסיטאות',
-        'הבית של סטודנטים ישראלים באירופה',
+        'סניפים ופעילות בינלאומית',
+        'ליווי ותמיכה בסטודנטים לאורך השנים',
+        'דירוג 5 מתוך 5 בגוגל על מצוינות אקדמית',
       ],
     },
     partners: {
@@ -298,44 +321,37 @@ export const copy = {
     },
     vision: {
       kicker: 'החזון',
-      title: 'לימודי רפואה מתחילים באילת',
-      started: 'פרויקט שהחל לפני חמש שנים',
-      reasons: [
+      title: 'הפקולטה לרפואה של אוניברסיטת דברצן, קמפוס אילת',
+      facts: [
+        'פרויקט שהחל לפני חמש שנים',
         'מענה למחסור ברופאים בדרום',
         'דרך חדשה להתחיל לימודי רפואה בישראל',
+        'אוניברסיטאות שותפות',
+        'ללמוד · לעבוד · לחיות',
       ],
-      partnersLabel: 'שותפים',
-      partners: 'אוניברסיטת דברצן · אילת',
-      live: 'ללמוד · לעבוד · לחיות',
       faculty: 'הפקולטה לרפואה המתוכננת באילת',
     },
     timeline: {
       kicker: 'הדרך קדימה',
       title: 'לקראת ספטמבר 2027',
-      awaiting: 'ממתינים לאישור ההונגרי',
       items: [
-        { date: 'ספטמבר 2025', label: 'אישור עקרוני' },
-        { date: 'מרץ 2026', label: 'נחתם חוזה הקמפוס' },
-        { date: 'מרץ 2026', label: 'החלטת הסנאט' },
-        { date: 'ספטמבר 2026', label: 'טקס אבן הפינה' },
-        { date: 'אוקטובר 2026', label: 'רישיון מותנה' },
-        { date: 'ספטמבר 2027', label: 'פתיחה צפויה' },
+        { date: '2006', label: 'אקדמיית מדיקל דוקטור נוסדה בתל אביב' },
+        { date: '', label: 'אוניברסיטאות שותפות ברחבי אירופה' },
+        { date: '2021', label: 'תחילת פרויקט אילת' },
+        { date: 'ספטמבר 2026', label: 'חתימת ההצהרה באילת' },
+        { date: 'ספטמבר 2027', label: 'פתיחת הקמפוס' },
       ],
     },
     cornerstone: {
       kicker: '9 בספטמבר 2026',
-      title: 'אבן הפינה באילת',
-      points: ['אירוע אבן הפינה ההיסטורי', 'הצהרת ההבנות נחתמה'],
+      title: 'טקס חתימת ההצהרה',
     },
     why: {
-      kicker: 'אילת',
-      title: 'מדוע אילת',
-      points: ['חיזוק הדרום', 'גשר הסכמי אברהם', 'משיכת עולים חדשים', 'חיי סטודנטים לאורך השנה'],
+      title: 'אילת',
+      points: ['חיזוק הדרום', 'גשר הסכמי אברהם', 'משיכת סטודנטים בינלאומיים', 'חיי סטודנטים לאורך השנה'],
     },
-    home: {
-      kicker: 'קמפוס אילת',
-      title: 'בית באילת',
-      points: ['הקריה האקדמית', 'הכשרה קלינית עם כללית', 'המרכז הרפואי יוספטל'],
+    logos: {
+      title: 'אוניברסיטאות שותפות',
     },
     closing: {
       kicker: 'מדיקל דוקטור',

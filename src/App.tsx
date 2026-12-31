@@ -1,7 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { copy, coverPhotos, overviewThumbs, photos, type Lang } from './content'
+import {
+  campusGallery,
+  copy,
+  coverPhotos,
+  overviewThumbs,
+  partnerLogos,
+  photos,
+  type Lang,
+} from './content'
 
-const SLIDE_COUNT = 10
+const SLIDE_COUNT = 11
 const STAGE_W = 1920
 const STAGE_H = 1080
 
@@ -53,6 +61,18 @@ function LogoLockup({
     <span className={`logo-lockup ${className}`.trim()}>
       <img src={src} alt={alt} />
     </span>
+  )
+}
+
+function PartnerLogoRow({ className = '' }: { className?: string }) {
+  return (
+    <div className={`partner-logo-row ${className}`.trim()}>
+      {partnerLogos.map((logo) => (
+        <span className="partner-logo-cell" key={logo.src}>
+          <img src={logo.src} alt={logo.alt} />
+        </span>
+      ))}
+    </div>
   )
 }
 
@@ -267,8 +287,8 @@ export default function App() {
                     className="logo-lockup-debrecen"
                   />
                   <LogoLockup
-                    src={photos.logos.eilat}
-                    alt="Eilat Medical School"
+                    src={photos.logos.eilatNew}
+                    alt="Medical Doctor International Academy Eilat"
                     className="logo-lockup-eilat"
                   />
                 </div>
@@ -290,6 +310,9 @@ export default function App() {
                   </figure>
                 ))}
               </div>
+            </div>
+            <div className="cover-partner-band">
+              <PartnerLogoRow />
             </div>
           </section>
 
@@ -314,39 +337,26 @@ export default function App() {
                 <figure className="photo-frame academy-lab">
                   <img src={photos.classroom} alt="" />
                 </figure>
-                <figure className="photo-frame academy-grads">
-                  <img src={photos.graduatesCoats} alt="" />
+                <figure className="photo-frame academy-students">
+                  <img src={photos.studentsSlide2} alt="" />
                 </figure>
               </div>
             </div>
           </section>
 
-          <section className={slideClass(2)}>
-            <p className="kicker">{t.stand.kicker}</p>
-            <h2>{t.stand.title}</h2>
-            <div className="stand-layout">
-              <ol className="point-list">
-                {t.stand.points.map((point, i) => (
-                  <li key={point}>
-                    <span className="point-num ltr">{String(i + 1).padStart(2, '0')}</span>
-                    <span>
-                      <RichText text={point} />
-                    </span>
-                  </li>
-                ))}
-              </ol>
-              <div className="stand-photos">
-                <figure className="photo-frame photo-people">
-                  <img src={photos.stockholm} alt="" />
-                </figure>
-                <figure className="photo-frame">
-                  <img src={photos.manhattan} alt="" />
-                </figure>
-                <figure className="photo-frame photo-people">
-                  <img src={photos.graduatesLab} alt="" />
-                </figure>
-              </div>
-            </div>
+          <section className={`${slideClass(2)} about`}>
+            <p className="kicker">{t.about.kicker}</p>
+            <h2>{t.about.title}</h2>
+            <ol className="point-list about-points">
+              {t.about.points.map((point, i) => (
+                <li key={point}>
+                  <span className="point-num ltr">{String(i + 1).padStart(2, '0')}</span>
+                  <span>
+                    <RichText text={point} />
+                  </span>
+                </li>
+              ))}
+            </ol>
           </section>
 
           <section className={`${slideClass(3)} partners`}>
@@ -368,35 +378,18 @@ export default function App() {
             <p className="photo-credit">{t.partners.credit}</p>
           </section>
 
-          <section className={slideClass(4)}>
+          <section className={`${slideClass(4)} vision`}>
             <p className="kicker">{t.vision.kicker}</p>
             <h2>
               <RichText text={t.vision.title} />
             </h2>
             <div className="vision-layout">
               <div className="vision-copy">
-                <p className="vision-started">
-                  <RichText text={t.vision.started} />
-                </p>
-                <ol className="point-list vision-points">
-                  {t.vision.reasons.map((point, i) => (
-                    <li key={point}>
-                      <span className="point-num ltr">{String(i + 1).padStart(2, '0')}</span>
-                      <span>
-                        <RichText text={point} />
-                      </span>
-                    </li>
-                  ))}
-                </ol>
-                <p className="vision-partners">
-                  <span>{t.vision.partnersLabel}</span>
-                  <strong>
-                    <RichText text={t.vision.partners} />
-                  </strong>
-                </p>
-                <p className="vision-live">
-                  <RichText text={t.vision.live} />
-                </p>
+                {t.vision.facts.map((fact) => (
+                  <p className="vision-fact" key={fact}>
+                    <RichText text={fact} />
+                  </p>
+                ))}
               </div>
               <figure className="vision-hero">
                 <img src={photos.faculty} alt={t.vision.faculty} />
@@ -418,8 +411,8 @@ export default function App() {
                   key={`${item.date}-${item.label}`}
                 >
                   <span className="time-index ltr">{String(i + 1).padStart(2, '0')}</span>
-                  <time>
-                    <RichText text={item.date} />
+                  <time className={item.date ? undefined : 'time-open'}>
+                    {item.date ? <RichText text={item.date} /> : '2006'}
                   </time>
                   <p>
                     <RichText text={item.label} />
@@ -427,40 +420,19 @@ export default function App() {
                 </article>
               ))}
             </div>
-            <p className="awaiting-banner">
-              <RichText text={t.timeline.awaiting} />
-            </p>
           </section>
 
-          <section className={slideClass(6)}>
+          <section className={`${slideClass(6)} ceremony`}>
             <p className="kicker">
               <RichText text={t.cornerstone.kicker} />
             </p>
             <h2>{t.cornerstone.title}</h2>
-            <div className="photo-lead">
-              <figure className="photo-frame photo-hero photo-people">
-                <img src={photos.signing} alt="" />
-              </figure>
-              <div className="photo-side">
-                <figure className="photo-frame photo-people">
-                  <img src={photos.stageWide} alt="" />
-                </figure>
-                <figure className="photo-frame photo-people">
-                  <img src={photos.signingWide} alt="" />
-                </figure>
-              </div>
-            </div>
-            <div className="chip-row">
-              {t.cornerstone.points.map((point) => (
-                <span className="point-chip" key={point}>
-                  <RichText text={point} />
-                </span>
-              ))}
-            </div>
+            <figure className="ceremony-hero">
+              <img src={photos.tapestry} alt="" />
+            </figure>
           </section>
 
-          <section className={slideClass(7)}>
-            <p className="kicker">{t.why.kicker}</p>
+          <section className={`${slideClass(7)} why`}>
             <h2>{t.why.title}</h2>
             <div className="why-layout">
               <div className="why-photos">
@@ -481,32 +453,28 @@ export default function App() {
             </div>
           </section>
 
-          <section className={slideClass(8)}>
-            <p className="kicker">{t.home.kicker}</p>
-            <h2>{t.home.title}</h2>
-            <div className="home-layout">
-              <figure className="photo-frame photo-hero">
-                <img src={photos.kiryaEntrance} alt="" />
-              </figure>
-              <div className="home-side">
-                <figure className="photo-frame">
-                  <img src={photos.kirya} alt="" />
+          <section className={`${slideClass(8)} gallery`}>
+            <div className="gallery-grid">
+              {campusGallery.map((src) => (
+                <figure className="photo-frame gallery-photo" key={src}>
+                  <img src={src} alt="" />
                 </figure>
-                <ol className="point-list compact">
-                  {t.home.points.map((point, i) => (
-                    <li key={point}>
-                      <span className="point-num ltr">{String(i + 1).padStart(2, '0')}</span>
-                      <span>
-                        <RichText text={point} />
-                      </span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
+              ))}
             </div>
           </section>
 
-          <section className={`${slideClass(9)} closing`}>
+          <section className={`${slideClass(9)} logo-slide`}>
+            <h2>{t.logos.title}</h2>
+            <div className="logo-grid">
+              {partnerLogos.map((logo) => (
+                <figure className="logo-card" key={logo.src}>
+                  <img src={logo.src} alt={logo.alt} />
+                </figure>
+              ))}
+            </div>
+          </section>
+
+          <section className={`${slideClass(10)} closing`}>
             <div className="closing-layout">
               <div className="closing-copy">
                 <div className="logo-row">
@@ -564,7 +532,7 @@ export default function App() {
                   <button
                     type="button"
                     className="overview-card"
-                    key={title}
+                    key={`${title}-${i}`}
                     onClick={() => {
                       go(i, i >= index ? 'next' : 'prev')
                       setOverview(false)

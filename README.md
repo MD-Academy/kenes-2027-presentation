@@ -2,7 +2,7 @@
 
 Interactive bilingual keynote for Dr. Moshe Cohen’s 20th Annual Conference.
 
-Presents Medical Doctor Academy’s years of guidance, European partner universities, and the Eilat medical faculty vision.
+Presents Medical Doctor Academy’s years of education, European partner universities, and the Eilat medical faculty vision.
 
 ## Present
 
