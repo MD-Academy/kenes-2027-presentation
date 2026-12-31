@@ -56,53 +56,6 @@ function LogoLockup({
   )
 }
 
-function GlobeMark() {
-  return (
-    <svg className="globe-mark" viewBox="0 0 420 320" aria-hidden="true" focusable="false">
-      <defs>
-        <clipPath id="globe-clip">
-          <circle cx="168" cy="178" r="112" />
-        </clipPath>
-      </defs>
-      <circle cx="168" cy="178" r="112" fill="#afddf2" />
-      <g clipPath="url(#globe-clip)">
-        <path
-          fill="#c2913c"
-          d="M108 96c16-10 30-6 34 8 2 10-4 18-2 26 8 4 12 14 8 24-10 6-14 16-10 28 6 4 8 14 2 22-12 2-22-8-24-20-2-10 4-16 2-26-10-4-16-14-12-26 2-12 0-24 2-36z"
-        />
-        <path
-          fill="#1d2a5a"
-          d="M176 88c18-8 38 0 44 16 4 12-2 22 6 30 12 4 18 16 14 28-8 8-8 18-2 28 8 10 6 24-4 32-14 4-28-4-32-18-2-10 4-16 0-26-12-2-20-12-18-24 2-10 0-20-4-30-4-12 0-26-4-36z"
-        />
-        <path fill="#c2913c" d="M214 196c14 2 22 12 18 24-8 6-20 4-26-6 0-8 2-14 8-18z" />
-        <ellipse cx="168" cy="178" rx="42" ry="112" fill="none" stroke="#1d2a5a" strokeWidth="2.5" opacity="0.32" />
-        <ellipse cx="168" cy="178" rx="78" ry="112" fill="none" stroke="#1d2a5a" strokeWidth="2.5" opacity="0.24" />
-        <path d="M56 178h224" fill="none" stroke="#1d2a5a" strokeWidth="2.5" opacity="0.32" />
-        <path d="M74 132c28 12 64 14 94 2 26-10 54-8 80 6" fill="none" stroke="#1d2a5a" strokeWidth="2.5" opacity="0.24" />
-        <path d="M70 224c32-12 68-10 98 2 26 10 54 8 82-6" fill="none" stroke="#1d2a5a" strokeWidth="2.5" opacity="0.24" />
-      </g>
-      <circle cx="168" cy="178" r="112" fill="none" stroke="#1d2a5a" strokeWidth="7" />
-      <path
-        d="M86 228c36-78 112-124 196-108"
-        fill="none"
-        stroke="#c2913c"
-        strokeWidth="5"
-        strokeLinecap="round"
-      />
-      <g transform="translate(292 92) rotate(-22)">
-        <path
-          fill="#1d2a5a"
-          d="M4 18c22-3 58-3 86 2 8 1 14 5 14 9s-6 8-14 9c-28 5-64 5-86 2L-8 29c-5-2-5-9 0-11z"
-        />
-        <path fill="#9b0543" d="M36 18 16-8h14l28 26z" />
-        <path fill="#9b0543" d="M36 40 18 66h14l26-26z" />
-        <path fill="#c2913c" d="M92 20h18l10 9-10 9H92z" />
-        <circle cx="16" cy="29" r="3.5" fill="#afddf2" />
-      </g>
-    </svg>
-  )
-}
-
 function PartnerLogoRow({ className = '' }: { className?: string }) {
   return (
     <div className={`partner-logo-row ${className}`.trim()}>
@@ -412,21 +365,10 @@ export default function App() {
                 <p className="abroad-accepted">
                   <RichText text={t.abroad.accepted} />
                 </p>
-                <div className="abroad-globe">
-                  <GlobeMark />
-                </div>
               </div>
-              <div className="abroad-photos">
-                <figure className="photo-frame abroad-hero">
-                  <img src={photos.graduatesCharles} alt="" />
-                </figure>
-                <figure className="photo-frame">
-                  <img src={photos.graduatesKaunas} alt="" />
-                </figure>
-                <figure className="photo-frame">
-                  <img src={photos.graduatesZagreb} alt="" />
-                </figure>
-              </div>
+              <figure className="abroad-map">
+                <img src="/images/world-routes.svg" alt="World map with routes from Israel to Europe and North America" />
+              </figure>
             </div>
           </section>
 
@@ -446,6 +388,9 @@ export default function App() {
                 </div>
                 <p className="doctors-follow">
                   <RichText text={t.doctors.follow} />
+                </p>
+                <p className="doctors-follow">
+                  <RichText text={t.doctors.hospitals} />
                 </p>
                 <figure className="photo-frame doctors-group">
                   <img src={photos.studentsCertificates} alt="" />
