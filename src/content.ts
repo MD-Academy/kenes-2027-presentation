@@ -42,6 +42,7 @@ export const photos = {
   graduatesKaunas: '/images/graduates-kaunas-meeting.jpg',
   graduatesZagreb: '/images/graduates-zagreb-lab.jpg',
   graduatesLithuania: '/images/graduates-lithuania-israeli-flag.jpg',
+  studentsCertificates: '/images/students-certificates.jpg',
   usmleStudent: '/images/usmle-student.jpg',
   tourWalking: '/images/tour-01-group-walking.jpg',
   tourStreet: '/images/tour-03-students-city-street.jpg',
