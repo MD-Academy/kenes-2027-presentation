@@ -469,7 +469,7 @@ export default function App() {
                 ))}
               </ol>
               <figure className="photo-frame usmle-photo">
-                <img src={photos.usmlePanel} alt="" />
+                <img src={photos.usmleStudent} alt="" />
               </figure>
             </div>
           </section>
@@ -495,13 +495,7 @@ export default function App() {
                 <img src={photos.tourWalking} alt="" />
               </figure>
               <figure className="photo-frame">
-                <img src={photos.tourAnatomyHall} alt="" />
-              </figure>
-              <figure className="photo-frame">
                 <img src={photos.tourStreet} alt="" />
-              </figure>
-              <figure className="photo-frame">
-                <img src={photos.tourSpecimens} alt="" />
               </figure>
             </div>
           </section>
