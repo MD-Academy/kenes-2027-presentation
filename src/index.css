@@ -167,6 +167,36 @@ a {
   gap: 8px;
 }
 
+.fullscreen-toggle {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(20, 36, 61, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.55);
+  color: var(--ink-soft);
+  cursor: pointer;
+  opacity: 0.42;
+}
+
+.fullscreen-toggle svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fullscreen-toggle:hover,
+.fullscreen-toggle:focus-visible {
+  opacity: 0.9;
+  outline: none;
+}
+
 .chip,
 .lang-btn {
   border: 1px solid var(--line);
@@ -1407,9 +1437,26 @@ a {
   color: var(--teal);
 }
 
-.fact-chip.is-school {
-  font-size: 28px;
-  padding: 12px 20px;
+.abroad-accepted {
+  margin: 4px 0 0;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--ink);
+}
+
+.abroad-globe {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.globe-mark {
+  width: min(100%, 420px);
+  height: auto;
+  display: block;
 }
 
 .abroad-photos {
