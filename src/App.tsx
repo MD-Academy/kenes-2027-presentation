@@ -485,8 +485,8 @@ export default function App() {
                     className="logo-lockup-debrecen"
                   />
                   <LogoLockup
-                    src={photos.logos.eilat}
-                    alt="Eilat Medical School"
+                    src={photos.logos.eilatNew}
+                    alt="Medical Doctor International Academy Eilat"
                     className="logo-lockup-eilat"
                   />
                 </div>

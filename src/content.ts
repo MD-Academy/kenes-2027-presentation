@@ -4,7 +4,7 @@ export const photos = {
   logos: {
     mda: '/images/logo-mda.png',
     debrecen: '/images/logo-debrecen.png',
-    eilat: '/images/logo-eilat.png',
+    eilat: '/images/logo-eilat-new-transparent.png',
     eilatNew: '/images/logo-eilat-new-transparent.png',
   },
   marina: '/images/eilat-marina.jpg',
