@@ -9,7 +9,7 @@ import {
   type Lang,
 } from './content'
 
-const SLIDE_COUNT = 11
+const SLIDE_COUNT = 15
 const STAGE_W = 1920
 const STAGE_H = 1080
 
@@ -378,7 +378,161 @@ export default function App() {
             <p className="photo-credit">{t.partners.credit}</p>
           </section>
 
-          <section className={`${slideClass(4)} vision`}>
+          <section className={`${slideClass(4)} logo-slide`}>
+            <h2>{t.logos.title}</h2>
+            <div className="logo-grid">
+              {partnerLogos.map((logo) => (
+                <figure className="logo-card" key={logo.src}>
+                  <img src={logo.src} alt={logo.alt} />
+                </figure>
+              ))}
+            </div>
+          </section>
+
+          <section className={`${slideClass(5)} abroad`}>
+            <p className="kicker">{t.abroad.kicker}</p>
+            <h2>{t.abroad.title}</h2>
+            <div className="abroad-layout">
+              <div className="abroad-copy">
+                <p className="abroad-lead">
+                  <RichText text={t.abroad.countriesLead} />
+                </p>
+                <div className="chip-wrap">
+                  {t.abroad.countries.map((country) => (
+                    <span className="fact-chip" key={country}>
+                      {country}
+                    </span>
+                  ))}
+                  <span className="fact-chip is-more">{t.abroad.more}</span>
+                </div>
+                <p className="abroad-lead">
+                  <RichText text={t.abroad.acceptancesLead} />
+                </p>
+                <div className="chip-wrap">
+                  {t.abroad.acceptances.map((school) => (
+                    <span className="fact-chip is-school" key={school}>
+                      <RichText text={school} />
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="abroad-photos">
+                <figure className="photo-frame abroad-hero">
+                  <img src={photos.graduatesCharles} alt="" />
+                </figure>
+                <figure className="photo-frame">
+                  <img src={photos.graduatesKaunas} alt="" />
+                </figure>
+                <figure className="photo-frame">
+                  <img src={photos.graduatesZagreb} alt="" />
+                </figure>
+              </div>
+            </div>
+          </section>
+
+          <section className={`${slideClass(6)} doctors`}>
+            <p className="kicker">{t.doctors.kicker}</p>
+            <h2>{t.doctors.title}</h2>
+            <div className="doctors-layout">
+              <figure className="doctors-portrait">
+                <img src={photos.graduatesLithuania} alt="" />
+              </figure>
+              <div className="doctors-copy">
+                <div className="figure-card doctors-figure">
+                  <strong className="ltr">{t.doctors.figure}</strong>
+                  <span>
+                    <RichText text={t.doctors.figureLabel} />
+                  </span>
+                </div>
+                <p className="doctors-follow">
+                  <RichText text={t.doctors.follow} />
+                </p>
+                <figure className="photo-frame doctors-group">
+                  <img src={photos.physiciansGroup} alt="" />
+                </figure>
+              </div>
+            </div>
+          </section>
+
+          <section className={`${slideClass(7)} usmle`}>
+            <p className="kicker">{t.usmle.kicker}</p>
+            <h2>{t.usmle.title}</h2>
+            <div className="usmle-layout">
+              <ol className="point-list usmle-points">
+                {t.usmle.points.map((point, i) => (
+                  <li key={point}>
+                    <span className="point-num ltr">{String(i + 1).padStart(2, '0')}</span>
+                    <span>
+                      <RichText text={point} />
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              <figure className="photo-frame usmle-photo">
+                <img src={photos.usmlePanel} alt="" />
+              </figure>
+            </div>
+          </section>
+
+          <section className={`${slideClass(8)} tours`}>
+            <p className="kicker">{t.tours.kicker}</p>
+            <h2>{t.tours.title}</h2>
+            <p className="tours-lead">
+              <RichText text={t.tours.lead} />
+            </p>
+            <div className="chip-wrap tours-points">
+              {t.tours.points.map((point) => (
+                <span className="fact-chip" key={point}>
+                  <RichText text={point} />
+                </span>
+              ))}
+            </div>
+            <div className="tours-photos">
+              <figure className="photo-frame">
+                <img src={photos.tourWalking} alt="" />
+              </figure>
+              <figure className="photo-frame">
+                <img src={photos.tourAnatomyHall} alt="" />
+              </figure>
+              <figure className="photo-frame">
+                <img src={photos.tourStreet} alt="" />
+              </figure>
+              <figure className="photo-frame">
+                <img src={photos.tourSpecimens} alt="" />
+              </figure>
+            </div>
+          </section>
+
+          <section className={`${slideClass(9)} conferences`}>
+            <p className="kicker">{t.conferences.kicker}</p>
+            <h2>{t.conferences.title}</h2>
+            <p className="conferences-lead">
+              <RichText text={t.conferences.lead} />
+            </p>
+            <ol className="year-strip">
+              {t.conferences.years.map((year, i) => (
+                <li className={i === t.conferences.years.length - 1 ? 'is-end' : ''} key={year}>
+                  <span className="ltr">{year}</span>
+                </li>
+              ))}
+            </ol>
+            <div className="conference-photos">
+              <figure className="photo-frame conference-small">
+                <img src={photos.conference2012} alt="" />
+              </figure>
+              <figure className="photo-frame">
+                <img src={photos.conference2020Podium} alt="" />
+              </figure>
+              <figure className="photo-frame">
+                <img src={photos.conference2020Booth} alt="" />
+              </figure>
+              <figure className="photo-frame">
+                <img src={photos.conference2025Podium} alt="" />
+              </figure>
+            </div>
+          </section>
+
+          <section className={`${slideClass(10)} vision`}>
             <p className="kicker">{t.vision.kicker}</p>
             <h2>
               <RichText text={t.vision.title} />
@@ -397,7 +551,7 @@ export default function App() {
             </div>
           </section>
 
-          <section className={`${slideClass(5)} timeline-slide`}>
+          <section className={`${slideClass(11)} timeline-slide`}>
             <p className="kicker">
               <RichText text={t.timeline.kicker} />
             </p>
@@ -422,7 +576,7 @@ export default function App() {
             </div>
           </section>
 
-          <section className={`${slideClass(6)} ceremony`}>
+          <section className={`${slideClass(12)} ceremony`}>
             <p className="kicker">
               <RichText text={t.cornerstone.kicker} />
             </p>
@@ -432,78 +586,77 @@ export default function App() {
             </figure>
           </section>
 
-          <section className={`${slideClass(7)} why`}>
+          <section className={`${slideClass(13)} eilat-campus`}>
             <h2>{t.why.title}</h2>
-            <div className="why-layout">
-              <div className="why-photos">
-                <figure className="photo-frame why-hero">
+            <div className="eilat-layout">
+              <div className="eilat-copy">
+                <figure className="photo-frame eilat-marina">
                   <img src={photos.marina} alt="" />
                 </figure>
+                <ol className="point-list eilat-points">
+                  {t.why.points.map((point, i) => (
+                    <li key={point}>
+                      <span className="point-num ltr">{String(i + 1).padStart(2, '0')}</span>
+                      <span>
+                        <RichText text={point} />
+                      </span>
+                    </li>
+                  ))}
+                </ol>
               </div>
-              <ol className="point-list">
-                {t.why.points.map((point, i) => (
-                  <li key={point}>
-                    <span className="point-num ltr">{String(i + 1).padStart(2, '0')}</span>
-                    <span>
-                      <RichText text={point} />
-                    </span>
-                  </li>
+              <div className="eilat-gallery">
+                {campusGallery.map((src) => (
+                  <figure className="photo-frame" key={src}>
+                    <img src={src} alt="" />
+                  </figure>
                 ))}
-              </ol>
+              </div>
             </div>
           </section>
 
-          <section className={`${slideClass(8)} gallery`}>
-            <div className="gallery-grid">
-              {campusGallery.map((src) => (
-                <figure className="photo-frame gallery-photo" key={src}>
-                  <img src={src} alt="" />
-                </figure>
-              ))}
-            </div>
-          </section>
-
-          <section className={`${slideClass(9)} logo-slide`}>
-            <h2>{t.logos.title}</h2>
-            <div className="logo-grid">
-              {partnerLogos.map((logo) => (
-                <figure className="logo-card" key={logo.src}>
-                  <img src={logo.src} alt={logo.alt} />
-                </figure>
-              ))}
-            </div>
-          </section>
-
-          <section className={`${slideClass(10)} closing`}>
-            <div className="closing-layout">
-              <div className="closing-copy">
+          <section className={`${slideClass(14)} closing`}>
+            <div className="closing-stage">
+              <p className="kicker">{t.closing.kicker}</p>
+              <h2>{t.closing.title}</h2>
+              <div className="closing-bridge">
+                <article className="bridge-side">
+                  <h3>{t.closing.israelTitle}</h3>
+                  <ul>
+                    {t.closing.israelPoints.map((point) => (
+                      <li key={point}>
+                        <RichText text={point} />
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+                <div className="bridge-link" aria-hidden="true">
+                  <span className="bridge-arrow" />
+                  <span className="bridge-bar" />
+                  <span className="bridge-arrow is-back" />
+                </div>
+                <article className="bridge-side is-abroad">
+                  <h3>{t.closing.abroadTitle}</h3>
+                  <ul>
+                    {t.closing.abroadPoints.map((point) => (
+                      <li key={point}>
+                        <RichText text={point} />
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="bridge-room" />
+                </article>
+              </div>
+              <div className="closing-footer">
                 <div className="logo-row">
                   <LogoLockup src={photos.logos.mda} alt="Medical Doctor Academy" />
-                  <LogoLockup
-                    src={photos.logos.debrecen}
-                    alt="University of Debrecen"
-                    className="logo-lockup-debrecen"
-                  />
                   <LogoLockup
                     src={photos.logos.eilatNew}
                     alt="Medical Doctor International Academy Eilat"
                     className="logo-lockup-eilat"
                   />
                 </div>
-                <p className="kicker">{t.closing.kicker}</p>
-                <h2>{t.closing.title}</h2>
-                <ul className="closing-points">
-                  {t.closing.points.map((point) => (
-                    <li key={point}>
-                      <RichText text={point} />
-                    </li>
-                  ))}
-                </ul>
                 <p className="closing-thanks">{t.closing.thanks}</p>
               </div>
-              <figure className="closing-photo photo-people">
-                <img src={photos.studentsClosing} alt="" />
-              </figure>
             </div>
           </section>
 

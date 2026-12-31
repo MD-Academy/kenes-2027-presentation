@@ -273,9 +273,12 @@ a {
   color: var(--gold);
 }
 
-.cover,
-.closing {
+.cover {
   padding: 0;
+}
+
+.slide.closing {
+  padding: 92px 64px 84px;
 }
 
 .cover {
@@ -1252,7 +1255,7 @@ a {
 
 .overview-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 14px;
 }
 
@@ -1339,6 +1342,417 @@ a {
 
 .stage[dir="rtl"] .slide-arrow svg {
   transform: scaleX(-1);
+}
+
+.slide.abroad h2,
+.slide.doctors h2,
+.slide.usmle h2,
+.slide.tours h2,
+.slide.conferences h2,
+.slide.eilat-campus h2,
+.slide.closing h2 {
+  font-size: 58px;
+}
+
+.abroad-layout,
+.doctors-layout,
+.usmle-layout,
+.eilat-layout {
+  margin-top: 18px;
+  display: grid;
+  gap: 20px;
+  min-height: 0;
+}
+
+.abroad-layout {
+  grid-template-columns: 0.92fr 1.08fr;
+  height: calc(100% - 148px);
+}
+
+.abroad-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+}
+
+.abroad-lead,
+.tours-lead,
+.conferences-lead {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--teal-deep);
+}
+
+.chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.fact-chip {
+  background: var(--card);
+  border: 1px solid rgba(154, 106, 22, 0.16);
+  box-shadow: var(--shadow);
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.fact-chip.is-more {
+  color: var(--teal);
+}
+
+.fact-chip.is-school {
+  font-size: 28px;
+  padding: 12px 20px;
+}
+
+.abroad-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1.25fr 0.85fr;
+  gap: 14px;
+  min-height: 0;
+}
+
+.abroad-hero {
+  grid-column: 1 / -1;
+}
+
+.doctors-layout {
+  grid-template-columns: 0.62fr 1.38fr;
+  height: calc(100% - 148px);
+}
+
+.doctors-portrait {
+  margin: 0;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 28px;
+  background: rgba(255, 253, 249, 0.72);
+  border: 1px solid rgba(154, 106, 22, 0.16);
+  box-shadow: 0 22px 44px rgba(20, 36, 61, 0.16);
+}
+
+.doctors-portrait img {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.doctors-copy {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 16px;
+  min-height: 0;
+}
+
+.doctors-figure strong {
+  font-size: 84px;
+}
+
+.stage[dir="rtl"] .doctors-figure strong.ltr {
+  text-align: right;
+}
+
+.doctors-follow {
+  margin: 0;
+  background: var(--card);
+  border: 1px solid rgba(154, 106, 22, 0.16);
+  box-shadow: var(--shadow);
+  border-radius: 24px;
+  padding: 22px 26px;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.doctors-group {
+  min-height: 0;
+}
+
+.doctors-group img {
+  object-position: center 28%;
+}
+
+.usmle-layout {
+  grid-template-columns: 0.86fr 1.14fr;
+  height: calc(100% - 148px);
+}
+
+.usmle-points {
+  height: 100%;
+}
+
+.usmle-points li {
+  font-size: 34px;
+  padding: 18px 22px;
+}
+
+.usmle-photo img {
+  object-position: center 42%;
+}
+
+.tours-lead {
+  margin-top: 10px;
+}
+
+.tours-points {
+  margin-top: 14px;
+}
+
+.tours-photos {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr 1fr;
+  gap: 14px;
+  height: calc(100% - 248px);
+  min-height: 0;
+}
+
+.conferences-lead {
+  margin-top: 8px;
+}
+
+.year-strip {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 10px;
+  position: relative;
+}
+
+.year-strip::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 3%;
+  right: 3%;
+  height: 8px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c9a15a 0%, #0b6a84 72%, #08485c 100%);
+}
+
+.year-strip li {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-height: 72px;
+  border-radius: 999px;
+  background: #fffdf9;
+  border: 3px solid var(--gold);
+  color: var(--teal-deep);
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.year-strip li.is-end {
+  background: linear-gradient(180deg, #1283a0, #08485c);
+  border-color: transparent;
+  color: #fffdf9;
+}
+
+.stage[dir="rtl"] .year-strip li {
+  font-family: "Frank Ruhl Libre", Heebo, serif;
+}
+
+.conference-photos {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 0.62fr 1.12fr 1.12fr 1.12fr;
+  gap: 14px;
+  height: calc(100% - 268px);
+  min-height: 0;
+  align-items: stretch;
+}
+
+.conference-photos .photo-frame {
+  height: 100%;
+  min-height: 0;
+}
+
+.conference-small {
+  height: 78%;
+  max-height: 360px;
+  align-self: end;
+  justify-self: center;
+  width: 100%;
+}
+
+.conference-small img {
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.eilat-layout {
+  grid-template-columns: 0.78fr 1.22fr;
+  height: calc(100% - 108px);
+}
+
+.eilat-copy {
+  display: grid;
+  grid-template-rows: 1.05fr 1fr;
+  gap: 14px;
+  min-height: 0;
+}
+
+.eilat-marina {
+  min-height: 0;
+}
+
+.eilat-points {
+  height: 100%;
+}
+
+.eilat-points li {
+  font-size: 30px;
+  padding: 12px 16px;
+}
+
+.eilat-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 1fr 1fr;
+  gap: 12px;
+  min-height: 0;
+}
+
+.closing-stage {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  min-height: 0;
+}
+
+.closing-bridge {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 1fr 120px 1fr;
+  gap: 8px;
+  min-height: 0;
+}
+
+.bridge-side {
+  background: var(--card);
+  border: 1px solid rgba(154, 106, 22, 0.16);
+  box-shadow: var(--shadow);
+  border-radius: 28px;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.bridge-side h3 {
+  margin: 0 0 16px;
+  font-family: var(--serif);
+  font-size: 40px;
+  color: var(--teal-deep);
+}
+
+.stage[dir="rtl"] .bridge-side h3 {
+  font-family: "Frank Ruhl Libre", Heebo, serif;
+}
+
+.bridge-side ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.bridge-side li {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: rgba(11, 106, 132, 0.08);
+}
+
+.bridge-side.is-abroad li {
+  background: rgba(154, 106, 22, 0.1);
+}
+
+.bridge-room {
+  flex: 1 1 auto;
+  min-height: 120px;
+}
+
+.bridge-link {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.bridge-bar {
+  height: 10px;
+  flex: 1 1 auto;
+  min-width: 36px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c9a15a, #0b6a84);
+}
+
+.bridge-arrow {
+  width: 0;
+  height: 0;
+  border-top: 16px solid transparent;
+  border-bottom: 16px solid transparent;
+  border-right: 22px solid var(--gold);
+}
+
+.bridge-arrow.is-back {
+  border-right: 0;
+  border-left: 22px solid var(--teal);
+}
+
+.stage[dir="rtl"] .bridge-link {
+  transform: scaleX(-1);
+}
+
+.closing-footer {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.closing-footer .logo-row {
+  margin: 0;
+}
+
+.closing-footer .logo-lockup img {
+  height: 108px;
+}
+
+.closing-footer .logo-lockup-eilat img {
+  height: 120px;
+}
+
+.slide.closing .closing-thanks {
+  margin: 0;
+  font-size: 84px;
 }
 
 @media (prefers-reduced-motion: reduce) {
