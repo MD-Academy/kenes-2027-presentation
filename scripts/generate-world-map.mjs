@@ -24,8 +24,6 @@ const destinations = [
   { name: 'Debrecen', coord: [21.6273, 47.5316] },
   { name: 'Kaunas', coord: [23.9036, 54.8985] },
   { name: 'Zagreb', coord: [15.9819, 45.815] },
-  { name: 'New York', coord: [-74.006, 40.7128] },
-  { name: 'Toronto', coord: [-79.3832, 43.6532] },
 ]
 
 function arcPath(from, to) {
@@ -63,10 +61,6 @@ const dots = [{ name: 'Israel', coord: israel }, ...destinations]
   })
   .join('')
 
-const ny = project([-74.006, 40.7128])
-const beforeNy = projection(geoInterpolate(israel, [-74.006, 40.7128])(0.965))
-const angle = (Math.atan2(ny[1] - beforeNy[1], ny[0] - beforeNy[0]) * 180) / Math.PI
-
 const cropTop = projection([0, 84])[1]
 const cropBottom = projection([0, -58])[1]
 const cropHeight = cropBottom - cropTop
@@ -81,7 +75,6 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
     .arcs path { fill: none; stroke: #c2913c; stroke-width: 3.2; stroke-linecap: round; opacity: 0.96; }
     .dots .city { fill: #c2913c; stroke: #fffdf9; stroke-width: 1.6; }
     .dots .origin { fill: #c2913c; stroke: #1d2a5a; stroke-width: 2; }
-    .plane path { fill: #1d2a5a; }
   </style>
   <path class="sphere" d="${sphere}"/>
   <path class="graticule" d="${graticule}"/>
@@ -89,11 +82,6 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
   <path class="borders" d="${borderPath}"/>
   <g class="arcs">${arcs}</g>
   <g class="dots">${dots}</g>
-  <g class="plane" transform="translate(${(ny[0] + 18).toFixed(1)} ${(ny[1] - 14).toFixed(1)}) rotate(${angle.toFixed(1)}) scale(1.35)">
-    <path d="M-11 0h16l7 2.2-7 2.2H-11l-3.2-2.2z"/>
-    <path d="M-1 0-6-7.5h2.4L4 0z"/>
-    <path d="M-1 4.4-6 12h2.4L4 4.4z"/>
-  </g>
 </svg>
 `
 

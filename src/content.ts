@@ -184,7 +184,7 @@ export const copy = {
       figure: '2,000+',
       figureLabel: 'Senior physicians',
       follow: 'We follow our graduates through their studies and into their careers',
-      hospitals: 'Our graduates work in hospitals in Israel, the USA and across Europe',
+      hospitals: 'Our graduates work in Israel, Europe, the USA and more',
     },
     usmle: {
       kicker: 'Medical Doctor Academy',
