@@ -1,13 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import {
-  campusGallery,
-  copy,
-  coverPhotos,
-  overviewThumbs,
-  partnerLogos,
-  photos,
-  type Lang,
-} from './content'
+import { campusGallery, copy, coverPhotos, partnerLogos, photos } from './content'
 
 const SLIDE_COUNT = 15
 const STAGE_W = 1920
@@ -64,6 +56,53 @@ function LogoLockup({
   )
 }
 
+function GlobeMark() {
+  return (
+    <svg className="globe-mark" viewBox="0 0 420 320" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="globe-clip">
+          <circle cx="168" cy="178" r="112" />
+        </clipPath>
+      </defs>
+      <circle cx="168" cy="178" r="112" fill="#afddf2" />
+      <g clipPath="url(#globe-clip)">
+        <path
+          fill="#c2913c"
+          d="M108 96c16-10 30-6 34 8 2 10-4 18-2 26 8 4 12 14 8 24-10 6-14 16-10 28 6 4 8 14 2 22-12 2-22-8-24-20-2-10 4-16 2-26-10-4-16-14-12-26 2-12 0-24 2-36z"
+        />
+        <path
+          fill="#1d2a5a"
+          d="M176 88c18-8 38 0 44 16 4 12-2 22 6 30 12 4 18 16 14 28-8 8-8 18-2 28 8 10 6 24-4 32-14 4-28-4-32-18-2-10 4-16 0-26-12-2-20-12-18-24 2-10 0-20-4-30-4-12 0-26-4-36z"
+        />
+        <path fill="#c2913c" d="M214 196c14 2 22 12 18 24-8 6-20 4-26-6 0-8 2-14 8-18z" />
+        <ellipse cx="168" cy="178" rx="42" ry="112" fill="none" stroke="#1d2a5a" strokeWidth="2.5" opacity="0.32" />
+        <ellipse cx="168" cy="178" rx="78" ry="112" fill="none" stroke="#1d2a5a" strokeWidth="2.5" opacity="0.24" />
+        <path d="M56 178h224" fill="none" stroke="#1d2a5a" strokeWidth="2.5" opacity="0.32" />
+        <path d="M74 132c28 12 64 14 94 2 26-10 54-8 80 6" fill="none" stroke="#1d2a5a" strokeWidth="2.5" opacity="0.24" />
+        <path d="M70 224c32-12 68-10 98 2 26 10 54 8 82-6" fill="none" stroke="#1d2a5a" strokeWidth="2.5" opacity="0.24" />
+      </g>
+      <circle cx="168" cy="178" r="112" fill="none" stroke="#1d2a5a" strokeWidth="7" />
+      <path
+        d="M86 228c36-78 112-124 196-108"
+        fill="none"
+        stroke="#c2913c"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
+      <g transform="translate(292 92) rotate(-22)">
+        <path
+          fill="#1d2a5a"
+          d="M4 18c22-3 58-3 86 2 8 1 14 5 14 9s-6 8-14 9c-28 5-64 5-86 2L-8 29c-5-2-5-9 0-11z"
+        />
+        <path fill="#9b0543" d="M36 18 16-8h14l28 26z" />
+        <path fill="#9b0543" d="M36 40 18 66h14l26-26z" />
+        <path fill="#c2913c" d="M92 20h18l10 9-10 9H92z" />
+        <circle cx="16" cy="29" r="3.5" fill="#afddf2" />
+      </g>
+    </svg>
+  )
+}
+
 function PartnerLogoRow({ className = '' }: { className?: string }) {
   return (
     <div className={`partner-logo-row ${className}`.trim()}>
@@ -85,15 +124,12 @@ function slideFromHash() {
 
 export default function App() {
   const scale = useStageScale()
-  const [lang, setLang] = useState<Lang>('en')
   const [index, setIndex] = useState(slideFromHash)
   const [direction, setDirection] = useState<'next' | 'prev'>('next')
   const [leaving, setLeaving] = useState<number | null>(null)
-  const [overview, setOverview] = useState(false)
   const touchX = useRef<number | null>(null)
   const indexRef = useRef(slideFromHash())
-  const t = copy[lang]
-  const rtl = lang === 'he'
+  const t = copy
 
   const go = useCallback((next: number, dir: 'next' | 'prev') => {
     const normalized = ((next % SLIDE_COUNT) + SLIDE_COUNT) % SLIDE_COUNT
@@ -115,9 +151,9 @@ export default function App() {
   }, [leaving, index])
 
   useEffect(() => {
-    document.documentElement.lang = lang
-    document.documentElement.dir = rtl ? 'rtl' : 'ltr'
-  }, [lang, rtl])
+    document.documentElement.lang = 'en'
+    document.documentElement.dir = 'ltr'
+  }, [])
 
   useEffect(() => {
     const onHash = () => {
@@ -131,20 +167,11 @@ export default function App() {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setOverview(false)
-        return
-      }
-      if (event.key === 'g' || event.key === 'G') {
-        setOverview((value) => !value)
-        return
-      }
       if (event.key === 'f' || event.key === 'F') {
         if (document.fullscreenElement) void document.exitFullscreen()
         else void document.documentElement.requestFullscreen()
         return
       }
-      if (overview) return
       if (event.key === 'ArrowRight' || event.key === ' ' || event.key === 'PageDown') {
         event.preventDefault()
         next()
@@ -156,7 +183,7 @@ export default function App() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [next, overview, prev])
+  }, [next, prev])
 
   const slideClass = (i: number) => {
     if (i === index) return 'slide active'
@@ -169,27 +196,23 @@ export default function App() {
       <div className="stage-fit" style={{ width: STAGE_W * scale, height: STAGE_H * scale }}>
         <div
           className="stage"
-          dir={rtl ? 'rtl' : 'ltr'}
+          dir="ltr"
           data-dir={direction}
           data-slide={index + 1}
           style={{ transform: `scale(${scale})` }}
           onClick={(event) => {
-            if (overview) return
             const target = event.target as HTMLElement
-            if (target.closest('button, a, .topbar, .bottombar, .overview')) return
+            if (target.closest('button, a, .topbar, .bottombar')) return
             next()
           }}
           onTouchStart={(event) => {
             touchX.current = event.changedTouches[0]?.clientX ?? null
           }}
           onTouchEnd={(event) => {
-            if (touchX.current == null || overview) return
+            if (touchX.current == null) return
             const dx = (event.changedTouches[0]?.clientX ?? touchX.current) - touchX.current
             if (Math.abs(dx) < 50) return
-            if (rtl) {
-              if (dx > 0) next()
-              else prev()
-            } else if (dx < 0) next()
+            if (dx < 0) next()
             else prev()
           }}
         >
@@ -197,84 +220,65 @@ export default function App() {
             <div className="brand-lockup">
               <img className="logo-float" src={photos.logos.mda} alt="Medical Doctor Academy" />
             </div>
-            <div className="nav-actions">
-              <button
-                type="button"
-                className={`lang-btn ${lang === 'en' ? 'active' : ''}`}
-                onClick={() => setLang('en')}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                className={`lang-btn ${lang === 'he' ? 'active' : ''}`}
-                onClick={() => setLang('he')}
-              >
-                עברית
-              </button>
-              <button type="button" className="chip" onClick={() => setOverview(true)}>
-                {t.overview}
-              </button>
-              <button
-                type="button"
-                className="chip"
-                onClick={() => {
-                  if (document.fullscreenElement) void document.exitFullscreen()
-                  else void document.documentElement.requestFullscreen()
-                }}
-              >
-                {t.fullscreen}
-              </button>
-            </div>
+            <button
+              type="button"
+              className="fullscreen-toggle"
+              aria-label="Fullscreen"
+              title="Fullscreen"
+              onClick={() => {
+                if (document.fullscreenElement) void document.exitFullscreen()
+                else void document.documentElement.requestFullscreen()
+              }}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" />
+              </svg>
+            </button>
           </header>
 
           <button
             type="button"
             className="click-zone prev"
-            aria-label={rtl ? 'השקף הקודם' : 'Previous slide'}
+            aria-label="Previous slide"
             onClick={prev}
           />
           <button
             type="button"
             className="click-zone next"
-            aria-label={rtl ? 'השקף הבא' : 'Next slide'}
+            aria-label="Next slide"
             onClick={next}
           />
 
-          {!overview ? (
-            <>
-              <button
-                type="button"
-                className="slide-arrow prev"
-                aria-label={rtl ? 'השקף הקודם' : 'Previous slide'}
-                title={rtl ? 'השקף הקודם' : 'Previous slide'}
-                disabled={index === 0}
-                onClick={(event) => {
-                  event.stopPropagation()
-                  prev()
-                }}
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M15 5 8 12l7 7" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                className="slide-arrow next"
-                aria-label={rtl ? 'השקף הבא' : 'Next slide'}
-                title={rtl ? 'השקף הבא' : 'Next slide'}
-                disabled={index === SLIDE_COUNT - 1}
-                onClick={(event) => {
-                  event.stopPropagation()
-                  next()
-                }}
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="m9 5 7 7-7 7" />
-                </svg>
-              </button>
-            </>
-          ) : null}
+          <button
+            type="button"
+            className="slide-arrow prev"
+            aria-label="Previous slide"
+            title="Previous slide"
+            disabled={index === 0}
+            onClick={(event) => {
+              event.stopPropagation()
+              prev()
+            }}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M15 5 8 12l7 7" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            className="slide-arrow next"
+            aria-label="Next slide"
+            title="Next slide"
+            disabled={index === SLIDE_COUNT - 1}
+            onClick={(event) => {
+              event.stopPropagation()
+              next()
+            }}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="m9 5 7 7-7 7" />
+            </svg>
+          </button>
 
           <section className={`${slideClass(0)} cover`}>
             <div className="cover-layout">
@@ -405,15 +409,11 @@ export default function App() {
                   ))}
                   <span className="fact-chip is-more">{t.abroad.more}</span>
                 </div>
-                <p className="abroad-lead">
-                  <RichText text={t.abroad.acceptancesLead} />
+                <p className="abroad-accepted">
+                  <RichText text={t.abroad.accepted} />
                 </p>
-                <div className="chip-wrap">
-                  {t.abroad.acceptances.map((school) => (
-                    <span className="fact-chip is-school" key={school}>
-                      <RichText text={school} />
-                    </span>
-                  ))}
+                <div className="abroad-globe">
+                  <GlobeMark />
                 </div>
               </div>
               <div className="abroad-photos">
@@ -667,35 +667,6 @@ export default function App() {
               {String(index + 1).padStart(2, '0')} / {String(SLIDE_COUNT).padStart(2, '0')}
             </span>
           </footer>
-
-          {overview ? (
-            <div className="overview">
-              <div className="nav-actions overview-head">
-                <h2>{t.overview}</h2>
-                <button type="button" className="chip" onClick={() => setOverview(false)}>
-                  {t.close}
-                </button>
-              </div>
-              <div className="overview-grid">
-                {t.slides.map((title, i) => (
-                  <button
-                    type="button"
-                    className="overview-card"
-                    key={`${title}-${i}`}
-                    onClick={() => {
-                      go(i, i >= index ? 'next' : 'prev')
-                      setOverview(false)
-                    }}
-                  >
-                    <img src={overviewThumbs[i]} alt="" />
-                    <strong>
-                      <span className="ltr">{String(i + 1).padStart(2, '0')}</span> · {title}
-                    </strong>
-                  </button>
-                ))}
-              </div>
-            </div>
-          ) : null}
         </div>
       </div>
     </div>
