@@ -42,7 +42,6 @@ export const photos = {
   graduatesKaunas: '/images/graduates-kaunas-meeting.jpg',
   graduatesZagreb: '/images/graduates-zagreb-lab.jpg',
   graduatesLithuania: '/images/graduates-lithuania-israeli-flag.jpg',
-  physiciansGroup: '/images/conference-2025-physicians-group.jpg',
   usmlePanel: '/images/usmle-panel-conference.jpg',
   tourWalking: '/images/tour-01-group-walking.jpg',
   tourAnatomyHall: '/images/tour-02-anatomy-hall.jpg',
